@@ -20,6 +20,10 @@ raised by a fine ring and a crisp drop, one black primary action, and
 controls that squeeze when you press them. Hierarchy comes from contrast
 steps, not from bold text or colour.
 
+The rules come from the `tactile-design` agent skill in
+`.agents/skills/tactile-design` (linked from `.claude/skills/` for Claude
+Code). Use it when you add or restyle a component.
+
 - **Theme (`src/index.css`):** the shadcn tokens point at a 12-step grey
   scale, in light and dark. The page ground is light grey; cards, menus and
   dialogs are white. Body text is 13/20 in one weight (Inter Medium).
