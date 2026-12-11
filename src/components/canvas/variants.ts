@@ -22,6 +22,8 @@ import type { Card } from "@/components/ui/card"
 import type { Carousel } from "@/components/ui/carousel"
 import type { ChartTooltipContent } from "@/components/ui/chart"
 import type { CodeBlock, CodeBlockLine } from "@/components/ui/code-block"
+import type { ColorPicker } from "@/components/ui/color-picker"
+import type { DatePicker } from "@/components/ui/date-picker"
 import type { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import type { Drawer } from "@/components/ui/drawer"
 import type { EmptyMedia } from "@/components/ui/empty"
@@ -36,13 +38,18 @@ import type { Message } from "@/components/ui/message"
 import type { MessageScrollerButton } from "@/components/ui/message-scroller"
 import type { NativeSelect } from "@/components/ui/native-select"
 import type { NavigationMenu } from "@/components/ui/navigation-menu"
+import type { NumberInput } from "@/components/ui/number-input"
+import type { OtpInput } from "@/components/ui/otp-input"
 import type { PopoverContent } from "@/components/ui/popover"
 import type { Questionnaire } from "@/components/ui/questionnaire"
+import type { Rating } from "@/components/ui/rating"
 import type { SelectTrigger } from "@/components/ui/select"
 import type { SheetContent } from "@/components/ui/sheet"
 import type { Sidebar, SidebarMenuButton } from "@/components/ui/sidebar"
 import type { Switch } from "@/components/ui/switch"
 import type { Tabs, tabsListVariants } from "@/components/ui/tabs"
+import type { TextField } from "@/components/ui/text-field"
+import type { TimePicker } from "@/components/ui/time-picker"
 import type { ToggleGroup } from "@/components/ui/toggle-group"
 import type { toggleVariants } from "@/components/ui/toggle"
 import type { TraceLine } from "@/components/ui/trace"
@@ -193,6 +200,37 @@ export const variants = {
       "icon",
       "image",
     ]),
+  },
+  textField: {
+    size: every<Prop<typeof TextField, "size">>()(["sm", "md", "lg"]),
+  },
+  otpInput: {
+    status: every<Prop<typeof OtpInput, "status">>()([
+      "idle",
+      "verifying",
+      "error",
+      "success",
+    ]),
+    align: every<Prop<typeof OtpInput, "align">>()(["start", "center"]),
+  },
+  numberInput: {
+    size: every<Prop<typeof NumberInput, "size">>()(["sm", "md", "lg"]),
+  },
+  datePicker: {
+    size: every<Prop<typeof DatePicker, "size">>()(["sm", "md", "lg"]),
+  },
+  timePicker: {
+    size: every<Prop<typeof TimePicker, "size">>()(["sm", "md", "lg"]),
+    hourCycle: every<Prop<typeof TimePicker, "hourCycle">>()([12, 24]),
+  },
+  colorPicker: {
+    size: every<Prop<typeof ColorPicker, "size">>()(["sm", "md"]),
+    side: every<Prop<typeof ColorPicker, "side">>()(["bottom", "top"]),
+    align: every<Prop<typeof ColorPicker, "align">>()(["start", "end"]),
+  },
+  rating: {
+    variant: every<Prop<typeof Rating, "variant">>()(["stars", "thumbs"]),
+    size: every<Prop<typeof Rating, "size">>()(["sm", "md", "lg"]),
   },
   field: {
     orientation: every<Prop<typeof Field, "orientation">>()([

@@ -85,13 +85,12 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { FieldGroup } from "@/components/ui/field"
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card"
-import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
 import {
   Menubar,
@@ -127,6 +126,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { toast } from "sonner"
+import { TextField } from "@/components/ui/text-field"
 import {
   Tooltip,
   TooltipContent,
@@ -143,14 +143,17 @@ const trigger = <Button variant="outline" />
 function ProfileForm({ idPrefix }: { idPrefix: string }) {
   return (
     <FieldGroup>
-      <Field>
-        <FieldLabel htmlFor={`${idPrefix}-name`}>Name</FieldLabel>
-        <Input id={`${idPrefix}-name`} defaultValue="Ada Lovelace" />
-      </Field>
-      <Field>
-        <FieldLabel htmlFor={`${idPrefix}-email`}>Email</FieldLabel>
-        <Input id={`${idPrefix}-email`} defaultValue="ada@example.com" />
-      </Field>
+      <TextField
+        id={`${idPrefix}-name`}
+        label="Name"
+        defaultValue="Ada Lovelace"
+      />
+      <TextField
+        id={`${idPrefix}-email`}
+        label="Email"
+        type="email"
+        defaultValue="ada@example.com"
+      />
     </FieldGroup>
   )
 }
@@ -452,16 +455,12 @@ function DimensionsPopover({
           <PopoverDescription>Set the layer size.</PopoverDescription>
         </PopoverHeader>
         <FieldGroup className="mt-3 gap-3">
-          <Field orientation="horizontal">
-            <FieldLabel htmlFor={`popover-${side}-${align}-w`} className="w-16">
-              Width
-            </FieldLabel>
-            <Input
-              id={`popover-${side}-${align}-w`}
-              defaultValue="100%"
-              className="h-8"
-            />
-          </Field>
+          <TextField
+            id={`popover-${side}-${align}-w`}
+            label="Width"
+            size="sm"
+            defaultValue="100%"
+          />
         </FieldGroup>
       </PopoverContent>
     </Popover>

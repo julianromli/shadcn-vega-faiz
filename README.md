@@ -1,7 +1,7 @@
 # shadcn-vega-faiz
 
 A component canvas for the shadcn/ui "vega" style. The main page (`/`) shows
-all 62 components in `src/components/ui` on one canvas. You can pan and zoom
+all 68 components in `src/components/ui` on one canvas. You can pan and zoom
 the canvas. Every example is a live component: you can click it, type in it,
 and open its popups.
 
@@ -10,8 +10,9 @@ and open its popups.
 ![The full canvas, zoomed out to fit all groups](docs/canvas-overview.png)
 
 Built with React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui,
-[UI SDK](https://ui-sdk.dev), [Motion](https://motion.dev), and
-[Sonner](https://sonner.emilkowal.ski).
+[UI SDK](https://ui-sdk.dev), [Motion](https://motion.dev),
+[Sonner](https://sonner.emilkowal.ski), and
+[affectUI](https://github.com/flohoeller/affectui).
 
 ## Design system
 
@@ -32,8 +33,23 @@ Code). Use it when you add or restyle a component.
   `shadow-primary`, `shadow-badge`, `shadow-card`, `shadow-table`,
   `shadow-menu` and `shadow-modal`. In dark mode, every edge is one solid
   0.5px outline.
-- **Fields** are wells: a grey fill with no border. Keyboard focus shows a
-  2px ring on every control.
+- **Fields** all look the same. The shadcn field controls (InputGroup,
+  Select, NativeSelect, the Combobox chips and the Calendar dropdowns) use
+  the `field-surface` utility in `src/index.css`, which copies affectUI's
+  "clean" field: white with a hairline shadow, a firmer edge on hover and
+  focus (no ring), and a red edge for an error. Fields are 32px (28px small,
+  38px on touch). Field labels stay in the normal ink on an error; only the
+  12/16 message is red. Other controls show a 2px focus ring.
+- **Text inputs and pickers** come from
+  [affectUI](https://github.com/flohoeller/affectui), in its "clean" style:
+  TextField, TextArea, OtpInput, NumberInput, TagInput, DatePicker,
+  TimePicker, ColorPicker and Rating. Each one is a single file with its
+  own CSS. `src/index.css` maps affectUI's `--aui-*` variables to the theme,
+  so they follow light and dark and use the grey focus colour. The files are
+  kept identical to affectUI (an ESLint override in `eslint.config.js` turns
+  off the rules their code does not follow), so you can update them with
+  `npx shadcn add https://www.affectui.com/r/<name>-clean.json` and rename
+  the file to `<name>.tsx`.
 - **Colour** carries meaning only. Badge and Alert have `success`,
   `warning` and `info` variants.
 - **Touch:** the `hit-area` utility gives a small control an invisible
@@ -179,3 +195,9 @@ code, and the canvas does not change them.
   - Below 768px, the sidebar becomes a sheet, so its examples look empty.
 - **The `d` key** changes the theme everywhere except in text fields. This
   includes letter answers in the Questionnaire.
+- **Popups and the canvas zoom:** popups open in the browser's top layer,
+  where the canvas transform does not reach. The canvas scales menus,
+  selects, popovers, tooltips and the affectUI date, time and color pickers
+  by its zoom, so they match their trigger. Dialogs and sheets stay at 100%.
+- **affectUI NumberInput:** the field sizes itself to its value in `ch`
+  units, so a value with a wide glyph (for example `25%`) can be cut off.

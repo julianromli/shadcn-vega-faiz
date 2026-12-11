@@ -157,6 +157,9 @@ export function useCanvasCamera({
 
       if (worldRef.current) {
         worldRef.current.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`
+        // Popups open in the top layer, which ignores this transform. The
+        // canvas scales them by this value so they match their trigger.
+        worldRef.current.style.setProperty("--canvas-zoom", String(zoom))
       }
 
       if (zoomLabelRef.current) {

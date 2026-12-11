@@ -70,7 +70,7 @@ function CommandInput({
 }: React.ComponentProps<typeof CommandPrimitive.CommandInput>) {
   return (
     <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-9 *:data-[slot=input-group-addon]:pl-2! pointer-coarse:h-11">
+      <InputGroup className="h-8 *:data-[slot=input-group-addon]:pl-2! pointer-coarse:h-[38px]">
         <CommandPrimitive.CommandInput
           aria-label={props.placeholder || "Search"}
           className={cn(

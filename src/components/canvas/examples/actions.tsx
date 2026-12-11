@@ -15,7 +15,7 @@ import {
   ButtonGroupSeparator,
   ButtonGroupText,
 } from "@/components/ui/button-group"
-import { Input } from "@/components/ui/input"
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Spinner } from "@/components/ui/spinner"
 import { Toggle } from "@/components/ui/toggle"
@@ -132,14 +132,12 @@ export function ButtonGroupExamples() {
             </Button>
           </ButtonGroup>
         </Slot>
-        <Slot label="ButtonGroupText + Input">
+        <Slot label="ButtonGroupText + InputGroup">
           <ButtonGroup aria-label="Website address">
             <ButtonGroupText>https://</ButtonGroupText>
-            <Input
-              aria-label="Domain"
-              placeholder="example.com"
-              className="w-40"
-            />
+            <InputGroup className="w-40">
+              <InputGroupInput aria-label="Domain" placeholder="example.com" />
+            </InputGroup>
             <Button variant="outline">Go</Button>
           </ButtonGroup>
         </Slot>

@@ -150,6 +150,54 @@
 }
 
 /*
+ * affectUI inputs (text-field, text-area, otp-input, number-input, tag-input,
+ * date-picker, time-picker, color-picker, rating) read --aui-* variables.
+ * Map them to the theme so they follow light and dark. Edge and status
+ * colours are left unset: affectUI's own black/white alphas already adapt.
+ */
+:root {
+    --aui-font: var(--font-sans);
+    --aui-ink: var(--foreground);
+    --aui-muted: var(--muted-foreground);
+    --aui-surface: var(--card);
+    --aui-overlay: var(--popover);
+    --aui-primary: var(--primary);
+    --aui-on-primary: var(--primary-foreground);
+    --aui-focus: var(--ring);
+    --aui-danger: var(--destructive);
+    --aui-red: var(--destructive);
+    --aui-radius: calc(var(--radius) - 2px);
+    --aui-radius-sm: calc(var(--radius) - 5px);
+    --aui-radius-lg: calc(var(--radius) - 2px);
+    --aui-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --aui-shadow-popover:
+        0 0 0 1px rgb(32 32 32 / 0.08), 0 1px 2px 0 rgb(32 32 32 / 0.12),
+        0 4px 8px -4px rgb(32 32 32 / 0.16);
+}
+
+.dark {
+    --aui-shadow-popover:
+        0 0 0 0.5px #484848, 0 1px 2px 0 rgb(0 0 0 / 0.5),
+        0 4px 8px -4px rgb(0 0 0 / 0.5);
+}
+
+/*
+ * A few affectUI colours are fixed blues, not --aui-* variables (the OTP
+ * active cell, caret and halo; the tag flash). Point them at the grey focus
+ * ring too. `:root …` and `.dark …` outrank affectUI's own `.ui-…` and
+ * `:where(.dark) .ui-…` rules, whatever order the styles load in.
+ */
+:root .ui-otpc,
+.dark .ui-otpc {
+    --ui-otpc-accent: var(--ring);
+    --ui-otpc-halo: color-mix(in oklab, var(--ring) 35%, transparent);
+}
+:root .ui-tagc,
+.dark .ui-tagc {
+    --ui-tagc-flash: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+/*
  * Dark step-shift: a control on a raised surface (card, overlay) sits two
  * steps above that surface, so it reads as pressable. Its outline in
  * shadow-button is derived from this fill, so it follows too.
@@ -280,6 +328,76 @@
         --tw-shadow:
             0 0 0 0.5px #484848, 0 1px 2px 0 rgb(0 0 0 / 0.5),
             0 6px 8px -4px rgb(0 0 0 / 0.5);
+    }
+}
+
+/*
+ * Field surface: the affectUI "clean" field (TextField), for the shadcn
+ * field controls (InputGroup, Select and NativeSelect triggers, Combobox
+ * chips), so every field on the canvas looks the same. White with a hairline
+ * shadow; hover firms the edge; focus firms it more, with no ring; an error
+ * is a red edge. A popup can render inside a field's DOM (the Combobox list
+ * inside its InputGroup), so focus, errors and disabled controls inside a
+ * [popover] do not count.
+ */
+@utility field-surface {
+    background-color: var(--card);
+    box-shadow:
+        0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 1px -1px rgb(0 0 0 / 0.1),
+        0 1px 2px 0 rgb(0 0 0 / 0.05);
+    transition-property: box-shadow, background-color, color;
+    transition-duration: 140ms;
+    transition-timing-function: ease;
+
+    &:hover {
+        box-shadow:
+            0 0 0 0.5px rgb(0 0 0 / 0.13), 0 1px 1px -1px rgb(0 0 0 / 0.12),
+            0 1px 2px 0 rgb(0 0 0 / 0.06);
+    }
+    &:is(:focus, [data-open], :has(:focus:not([popover] *))) {
+        box-shadow:
+            0 0 0 1px rgb(0 0 0 / 0.28), 0 1px 2px 0 rgb(0 0 0 / 0.06);
+    }
+    &:is([aria-invalid="true"], :has([aria-invalid="true"]:not([popover] *))) {
+        box-shadow:
+            0 0 0 1px color-mix(in srgb, var(--destructive) 55%, transparent),
+            0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+    &:is([aria-invalid="true"], :has([aria-invalid="true"]:not([popover] *))):is(
+            :focus,
+            :has(:focus:not([popover] *))
+        ) {
+        box-shadow:
+            0 0 0 1px color-mix(in srgb, var(--destructive) 80%, transparent),
+            0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+    &:is(:disabled, [data-disabled], :has(:disabled:not([popover] *))) {
+        background-color: rgb(0 0 0 / 0.02);
+        box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06);
+    }
+
+    @variant dark {
+        box-shadow:
+            0 0 0 0.5px rgb(255 255 255 / 0.14), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+
+        &:hover {
+            box-shadow:
+                0 0 0 0.5px rgb(255 255 255 / 0.2),
+                0 1px 2px 0 rgb(0 0 0 / 0.4);
+        }
+        &:is(:focus, [data-open], :has(:focus:not([popover] *))) {
+            box-shadow:
+                0 0 0 1px rgb(255 255 255 / 0.3), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+        }
+        &:is([aria-invalid="true"], :has([aria-invalid="true"]:not([popover] *))) {
+            box-shadow:
+                0 0 0 1px color-mix(in srgb, var(--destructive) 50%, transparent),
+                0 1px 2px 0 rgb(0 0 0 / 0.4);
+        }
+        &:is(:disabled, [data-disabled], :has(:disabled:not([popover] *))) {
+            background-color: rgb(255 255 255 / 0.03);
+            box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.12);
+        }
     }
 }
 

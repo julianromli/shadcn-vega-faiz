@@ -140,7 +140,7 @@ function CalendarDropdown({ kind }: { kind: "month" | "year" }) {
       aria-label={kind === "month" ? "Month" : "Year"}
       className="absolute inset-0 bg-popover opacity-0"
       render={(props, state) => (
-        <span className="relative rounded-(--cell-radius) bg-input transition-[background-color,box-shadow] duration-150 ease-out has-focus:bg-[color-mix(in_oklab,var(--input)_94%,var(--foreground))] has-focus-visible:ring-2 has-focus-visible:ring-ring">
+        <span className="field-surface relative rounded-(--cell-radius)">
           <select {...props} />
           <span
             aria-hidden="true"

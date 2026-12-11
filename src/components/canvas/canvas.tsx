@@ -275,9 +275,29 @@ function ComponentCanvas({ groups }: ComponentCanvasProps) {
           aria-hidden="true"
           className="absolute inset-0 cursor-grab touch-none in-data-panning:cursor-grabbing"
         />
+        {/* Anchored popups (menus, selects, popovers, tooltips) open in
+            the browser's top layer, so the world's scale does not reach
+            them. Scale each one by the canvas zoom from its anchor point,
+            so it matches the trigger at any zoom. Only anchored popups
+            carry both data-side and data-align; dialogs and sheets are
+            page-level and stay at 100%. Components animate with the
+            separate `scale` property, so this transform adds to it.
+            The SDK measures --anchor-width on screen, where the trigger
+            is already scaled, so menus and listboxes divide it by the
+            zoom to stay as wide as their trigger.
+            affectUI pickers (date, time, color) place their panel in the
+            top layer too. Their open keyframes animate `transform`, so they
+            scale with the separate `scale` property from the corner they
+            attach to. The time list takes its inline width from the
+            trigger's screen width (already scaled), so inside the canvas
+            its content sets the width instead. The panels are found by
+            [popover] inside each picker's root class, because `_` means a
+            space in Tailwind's arbitrary variants. affectUI injects its CSS
+            outside the cascade layers, so a rule that must override one of
+            its properties is marked important (!). */}
         <div
           ref={worldRef}
-          className="pointer-events-none absolute top-0 left-0 origin-top-left"
+          className="pointer-events-none absolute top-0 left-0 origin-top-left [&_[popover][data-side][data-align]:not([class*=ui-])]:[transform:scale(var(--canvas-zoom,1))] [&_[popover][data-side][data-align]:not([class*=ui-])]:origin-(--transform-origin) [&_[popover][data-side][data-align]:is([role=menu],[role=listbox])]:min-w-[calc(var(--anchor-width)/var(--canvas-zoom,1))] [&_:is(.ui-dpkc,.ui-tpkc,.ui-clpc)_[popover]]:[scale:var(--canvas-zoom,1)] [&_.ui-tpkc_[popover]]:origin-top-left! [&_.ui-tpkc_[popover][data-up]]:origin-bottom-left! [&_.ui-tpkc_[popover]]:w-max! [&_.ui-tpkc_[popover]]:min-w-32"
         >
           {groups.map((group) => {
             const rect = rectById.get(group.id)

@@ -89,7 +89,7 @@ function ComboboxInput({
         render={
           <input
             data-slot="input-group-control"
-            className="h-9 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-3 py-1 text-sm shadow-none ring-0 transition-[color] duration-150 ease-out outline-none file:h-7 file:text-sm file:font-medium placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-60 pointer-coarse:h-11 pointer-coarse:text-base"
+            className="h-8 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-2.5 py-1 text-sm shadow-none ring-0 transition-[color] duration-150 ease-out outline-none file:h-7 file:text-sm file:font-medium placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-60 pointer-coarse:h-[38px] pointer-coarse:text-base"
           />
         }
         {...props}
@@ -256,7 +256,7 @@ function ComboboxChips({
   return (
     <ComboboxPrimitive.ComboboxChips
       className={cn(
-        "flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border-0 bg-input px-3 py-1.5 text-sm transition-[color,background-color,box-shadow] duration-150 ease-out focus-within:bg-[color-mix(in_oklab,var(--input)_94%,var(--foreground))] has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-aria-invalid:ring-1 has-aria-invalid:ring-destructive has-data-[slot=combobox-chip]:px-1.5 pointer-coarse:min-h-11 pointer-coarse:text-base",
+        "field-surface flex min-h-8 flex-wrap items-center gap-1 rounded-md border-0 px-2.5 py-1 text-sm has-data-[slot=combobox-chip]:px-1 pointer-coarse:min-h-[38px] pointer-coarse:text-base",
         className
       )}
       {...props}

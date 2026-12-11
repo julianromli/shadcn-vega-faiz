@@ -33,7 +33,6 @@ import {
   FieldSet,
   FieldTitle,
 } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
 import {
   InputGroup,
   InputGroupAddon,
@@ -42,12 +41,6 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from "@/components/ui/input-group"
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
-} from "@/components/ui/input-otp"
 import { Kbd } from "@/components/ui/kbd"
 import { Label } from "@/components/ui/label"
 import {
@@ -68,7 +61,6 @@ import {
 } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { Textarea } from "@/components/ui/textarea"
 import { Comparison, Slot } from "@/components/canvas/group"
 import { variants } from "@/components/canvas/variants"
 
@@ -96,77 +88,6 @@ const frameworks = [
 const frameworkLabel = (value: string) =>
   frameworks.find((framework) => framework.value === value)?.label ?? value
 
-export function InputExamples() {
-  return (
-    <>
-      <Comparison title="Type · type" columns={4}>
-        <Slot label='type="text"' layout="stretch">
-          <Input type="text" aria-label="Name" placeholder="Ada Lovelace" />
-        </Slot>
-        <Slot label='type="email"' layout="stretch">
-          <Input
-            type="email"
-            aria-label="Email"
-            placeholder="ada@example.com"
-          />
-        </Slot>
-        <Slot label='type="password"' layout="stretch">
-          <Input
-            type="password"
-            aria-label="Password"
-            defaultValue="hunter22"
-          />
-        </Slot>
-        <Slot label='type="file"' layout="stretch">
-          <Input type="file" aria-label="Attachment" />
-        </Slot>
-      </Comparison>
-      <Comparison title="State" columns={4}>
-        <Slot label="enabled" layout="stretch">
-          <Input aria-label="Email" placeholder="ada@example.com" />
-        </Slot>
-        <Slot label="disabled" layout="stretch">
-          <Input aria-label="Email" placeholder="ada@example.com" disabled />
-        </Slot>
-        <Slot label="readOnly" layout="stretch">
-          <Input aria-label="Email" defaultValue="ada@example.com" readOnly />
-        </Slot>
-        <Slot label="aria-invalid" layout="stretch">
-          <Input
-            aria-label="Email"
-            placeholder="ada@example.com"
-            aria-invalid
-          />
-        </Slot>
-      </Comparison>
-    </>
-  )
-}
-
-export function TextareaExamples() {
-  return (
-    <Comparison title="State" columns={3}>
-      <Slot label="enabled" layout="stretch">
-        <Textarea aria-label="Message" placeholder="Write a message…" />
-      </Slot>
-      <Slot label="disabled" layout="stretch">
-        <Textarea
-          aria-label="Message"
-          placeholder="Write a message…"
-          disabled
-        />
-      </Slot>
-      <Slot label="aria-invalid" layout="stretch">
-        <Textarea
-          aria-label="Message"
-          placeholder="Write a message…"
-          aria-invalid
-        />
-      </Slot>
-    </Comparison>
-  )
-}
-
 export function LabelExamples() {
   return (
     <Comparison title="Composition" columns={3}>
@@ -181,10 +102,12 @@ export function LabelExamples() {
           <Label htmlFor="label-disabled">Accept terms</Label>
         </div>
       </Slot>
-      <Slot label="with Input" layout="stretch">
+      <Slot label="with InputGroupInput" layout="stretch">
         <div className="flex flex-col gap-2">
           <Label htmlFor="label-input">Email</Label>
-          <Input id="label-input" placeholder="ada@example.com" />
+          <InputGroup>
+            <InputGroupInput id="label-input" placeholder="ada@example.com" />
+          </InputGroup>
         </div>
       </Slot>
     </Comparison>
@@ -603,76 +526,6 @@ export function ComboboxExamples() {
   )
 }
 
-export function InputOTPExamples() {
-  return (
-    <>
-      <Comparison title="Length · maxLength" columns={3}>
-        <Slot label="maxLength={6} with separator">
-          <InputOTP maxLength={6} aria-label="Verification code">
-            <InputOTPGroup>
-              <InputOTPSlot index={0} />
-              <InputOTPSlot index={1} />
-              <InputOTPSlot index={2} />
-            </InputOTPGroup>
-            <InputOTPSeparator />
-            <InputOTPGroup>
-              <InputOTPSlot index={3} />
-              <InputOTPSlot index={4} />
-              <InputOTPSlot index={5} />
-            </InputOTPGroup>
-          </InputOTP>
-        </Slot>
-        <Slot label="maxLength={4}">
-          <InputOTP maxLength={4} aria-label="Verification code">
-            <InputOTPGroup>
-              <InputOTPSlot index={0} />
-              <InputOTPSlot index={1} />
-              <InputOTPSlot index={2} />
-              <InputOTPSlot index={3} />
-            </InputOTPGroup>
-          </InputOTP>
-        </Slot>
-      </Comparison>
-      <Comparison title="State (maxLength={4})" columns={3}>
-        <Slot label="defaultValue">
-          <InputOTP
-            maxLength={4}
-            aria-label="Verification code"
-            defaultValue="12"
-          >
-            <InputOTPGroup>
-              <InputOTPSlot index={0} />
-              <InputOTPSlot index={1} />
-              <InputOTPSlot index={2} />
-              <InputOTPSlot index={3} />
-            </InputOTPGroup>
-          </InputOTP>
-        </Slot>
-        <Slot label="disabled">
-          <InputOTP maxLength={4} aria-label="Verification code" disabled>
-            <InputOTPGroup>
-              <InputOTPSlot index={0} />
-              <InputOTPSlot index={1} />
-              <InputOTPSlot index={2} />
-              <InputOTPSlot index={3} />
-            </InputOTPGroup>
-          </InputOTP>
-        </Slot>
-        <Slot label="aria-invalid">
-          <InputOTP maxLength={4} aria-label="Verification code" aria-invalid>
-            <InputOTPGroup>
-              <InputOTPSlot index={0} />
-              <InputOTPSlot index={1} />
-              <InputOTPSlot index={2} />
-              <InputOTPSlot index={3} />
-            </InputOTPGroup>
-          </InputOTP>
-        </Slot>
-      </Comparison>
-    </>
-  )
-}
-
 export function InputGroupExamples() {
   return (
     <>
@@ -784,7 +637,12 @@ export function FieldExamples() {
                 </FieldLabel>
                 <FieldDescription>Your public name.</FieldDescription>
               </FieldContent>
-              <Input id={`field-${orientation}`} placeholder="ada" />
+              <InputGroup>
+                <InputGroupInput
+                  id={`field-${orientation}`}
+                  placeholder="ada"
+                />
+              </InputGroup>
             </Field>
           </Slot>
         ))}
@@ -819,18 +677,31 @@ export function FieldExamples() {
         <Slot label="FieldError + data-invalid" layout="stretch">
           <Field data-invalid>
             <FieldLabel htmlFor="field-error">Email</FieldLabel>
-            <Input id="field-error" defaultValue="ada@" aria-invalid />
+            <InputGroup>
+              <InputGroupInput
+                id="field-error"
+                defaultValue="ada@"
+                aria-invalid
+              />
+            </InputGroup>
             <FieldError>Enter a complete email address.</FieldError>
           </Field>
         </Slot>
         <Slot label="FieldSeparator" layout="stretch">
           <FieldGroup>
             <Field>
-              <Input aria-label="Email" placeholder="ada@example.com" />
+              <InputGroup>
+                <InputGroupInput
+                  aria-label="Email"
+                  placeholder="ada@example.com"
+                />
+              </InputGroup>
             </Field>
             <FieldSeparator>or</FieldSeparator>
             <Field>
-              <Input aria-label="Phone" placeholder="+1 555 0100" />
+              <InputGroup>
+                <InputGroupInput aria-label="Phone" placeholder="+1 555 0100" />
+              </InputGroup>
             </Field>
           </FieldGroup>
         </Slot>

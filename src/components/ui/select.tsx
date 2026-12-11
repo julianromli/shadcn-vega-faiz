@@ -48,7 +48,7 @@ function SelectTrigger({
     <SelectPrimitive.SelectTrigger
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-1.5 rounded-md border-0 bg-input py-2 pr-2 pl-3 text-sm whitespace-nowrap transition-[color,background-color,box-shadow] duration-150 ease-out outline-none focus:bg-[color-mix(in_oklab,var(--input)_94%,var(--foreground))] focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:ring-1 aria-invalid:ring-destructive data-open:bg-[color-mix(in_oklab,var(--input)_94%,var(--foreground))] data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 pointer-coarse:h-11 pointer-coarse:text-base *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "field-surface flex w-fit items-center justify-between gap-1.5 rounded-md border-0 py-1 pr-2 pl-2.5 text-sm whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:text-muted-foreground data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:pl-2 pointer-coarse:h-[38px] pointer-coarse:text-base *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

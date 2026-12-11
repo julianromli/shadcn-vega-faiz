@@ -9,7 +9,7 @@ import { cn } from "cn"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Input as InputPrimitive } from "@ui-sdk/react/input"
 import { Separator } from "@/components/ui/separator"
 import {
   Sheet,
@@ -344,12 +344,16 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
 function SidebarInput({
   className,
   ...props
-}: React.ComponentProps<typeof Input>) {
+}: React.ComponentProps<typeof InputPrimitive>) {
+  // A compact well: the sidebar's own search field.
   return (
-    <Input
+    <InputPrimitive
       data-slot="sidebar-input"
       data-sidebar="input"
-      className={cn("h-8 w-full shadow-none", className)}
+      className={cn(
+        "h-8 w-full min-w-0 rounded-(--sb-radius) border-0 bg-input px-(--sb-inset) text-sm transition-[color,background-color,box-shadow] duration-150 ease-out outline-none placeholder:text-muted-foreground focus:bg-[color-mix(in_oklab,var(--input)_94%,var(--foreground))] focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:ring-1 aria-invalid:ring-destructive pointer-coarse:h-11 pointer-coarse:text-base",
+        className
+      )}
       {...props}
     />
   )
