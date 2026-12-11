@@ -1,5 +1,7 @@
 import * as React from "react"
+import { animate, type AnimationPlaybackControls } from "motion/react"
 
+import { cameraSpring } from "@/lib/motion"
 import {
   clampCamera,
   DEFAULT_CAMERA,
@@ -23,7 +25,6 @@ const KEY_PAN_STEP_LARGE = 320
 const KEY_ZOOM_STEP = 1.25
 const WHEEL_ZOOM_SPEED = 0.0025
 const SAVE_DELAY = 250
-const MOVE_DURATION = 280
 const REVEAL_MARGIN = 48
 
 type GestureEvent = UIEvent & {
@@ -124,9 +125,6 @@ function wheelDelta(event: WheelEvent, viewport: HTMLElement) {
   return { x: event.deltaX * scale, y: event.deltaY * scale }
 }
 
-function easeOutCubic(t: number) {
-  return 1 - Math.pow(1 - t, 3)
-}
 
 export function useCanvasCamera({
   viewportRef,
@@ -136,7 +134,7 @@ export function useCanvasCamera({
 }: Options) {
   const cameraRef = React.useRef<Camera>(DEFAULT_CAMERA)
   const frameRef = React.useRef(0)
-  const animationRef = React.useRef(0)
+  const animationRef = React.useRef<AnimationPlaybackControls | null>(null)
   const saveTimerRef = React.useRef(0)
 
   const viewportSize = React.useCallback(() => {
@@ -175,8 +173,8 @@ export function useCanvasCamera({
   }, [])
 
   const stopAnimation = React.useCallback(() => {
-    cancelAnimationFrame(animationRef.current)
-    animationRef.current = 0
+    animationRef.current?.stop()
+    animationRef.current = null
   }, [])
 
   const setCamera = React.useCallback(
@@ -206,27 +204,23 @@ export function useCanvasCamera({
       }
 
       const from = cameraRef.current
-      const start = performance.now()
 
-      const step = (now: number) => {
-        const t = Math.min(1, (now - start) / MOVE_DURATION)
-        const k = easeOutCubic(t)
-        cameraRef.current = {
-          x: from.x + (goal.x - from.x) * k,
-          y: from.y + (goal.y - from.y) * k,
-          zoom: from.zoom + (goal.zoom - from.zoom) * k,
-        }
-        scheduleRender()
-
-        if (t < 1) {
-          animationRef.current = requestAnimationFrame(step)
-        } else {
-          animationRef.current = 0
+      // A camera pan is a spring with no bounce (tactile-design motion.md).
+      animationRef.current = animate(0, 1, {
+        ...cameraSpring,
+        onUpdate: (k) => {
+          cameraRef.current = {
+            x: from.x + (goal.x - from.x) * k,
+            y: from.y + (goal.y - from.y) * k,
+            zoom: from.zoom + (goal.zoom - from.zoom) * k,
+          }
+          scheduleRender()
+        },
+        onComplete: () => {
+          animationRef.current = null
           setCamera(goal)
-        }
-      }
-
-      animationRef.current = requestAnimationFrame(step)
+        },
+      })
     },
     [contentBoundsRef, scheduleRender, setCamera, stopAnimation, viewportSize]
   )
@@ -726,9 +720,9 @@ export function useCanvasCamera({
   React.useEffect(() => {
     return () => {
       cancelAnimationFrame(frameRef.current)
-      cancelAnimationFrame(animationRef.current)
+      animationRef.current?.stop()
       frameRef.current = 0
-      animationRef.current = 0
+      animationRef.current = null
 
       if (saveTimerRef.current) {
         window.clearTimeout(saveTimerRef.current)

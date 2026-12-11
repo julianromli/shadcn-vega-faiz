@@ -20,7 +20,7 @@ function CanvasGroupFrame({ id, title, children }: CanvasGroupFrameProps) {
       <h2
         id={titleId}
         data-canvas-surface
-        className="mb-2 text-sm font-medium text-muted-foreground"
+        className="mb-2 text-sm text-muted-foreground"
       >
         {title}
       </h2>
@@ -28,7 +28,7 @@ function CanvasGroupFrame({ id, title, children }: CanvasGroupFrameProps) {
         data-canvas-surface
         role="group"
         aria-labelledby={titleId}
-        className="flex flex-col gap-14 rounded-2xl border border-dashed border-muted-foreground/25 p-12"
+        className="flex flex-col gap-14 rounded-xl bg-card p-12 shadow-card dark:bg-[#111111]"
       >
         <GroupErrorBoundary title={title}>{children}</GroupErrorBoundary>
       </div>
@@ -48,7 +48,7 @@ function Comparison({ title, columns, children }: ComparisonProps) {
     <div data-canvas-surface className="flex flex-col gap-5">
       <h3
         data-canvas-surface
-        className="text-xs font-medium text-muted-foreground"
+        className="text-xs text-muted-foreground"
       >
         {title}
       </h3>

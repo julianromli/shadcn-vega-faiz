@@ -7,6 +7,25 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Tactile theme. The neutral is a 12-step grey (ink-1 … ink-12, Radix gray).
+ * The shadcn tokens below point at ink steps; no new CSS variables are added.
+ *
+ *          light     dark
+ * ink-1    #fcfcfc   #111111   page / panel
+ * ink-2    #f9f9f9   #191919   app ground (light), raised (dark)
+ * ink-3    #f0f0f0   #222222   well, quiet fill
+ * ink-4    #e8e8e8   #2a2a2a   hover on a fill, focused well
+ * ink-5    #e0e0e0   #313131   pressed fill, dark hairline
+ * ink-6    #d9d9d9   #3a3a3a   hairline, control ring
+ * ink-7    #cecece   #484848   strong line
+ * ink-9    #8d8d8d   #6e6e6e   faint icons
+ * ink-10   #838383   #7b7b7b   placeholders, focus ring
+ * ink-11   #646464   #b4b4b4   secondary text
+ * ink-12   #202020   #eeeeee   strong text, primary fill
+ * dark ground: #080808 (one stop below dark ink-1)
+ */
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Inter Variable', sans-serif;
@@ -41,92 +60,289 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
+
+    /* Radius ladder: --radius is the container (8px). Controls are 6px. */
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-xl: calc(var(--radius) * 1.5);
+    --radius-2xl: calc(var(--radius) + 6px);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* Type: body and controls are 13/20. One weight (Inter Medium). */
+    --text-sm: 0.8125rem;
+    --text-sm--line-height: 1.25rem;
+    --font-weight-normal: 500;
+    --font-weight-semibold: 500;
+
+    /* Motion: the strong ease-out for anything the user causes. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --background: #f9f9f9;
+    --foreground: #202020;
+    --card: #ffffff;
+    --card-foreground: #202020;
+    --popover: #ffffff;
+    --popover-foreground: #202020;
+    --primary: #202020;
+    --primary-foreground: #fcfcfc;
+    --secondary: #ffffff;
+    --secondary-foreground: #202020;
+    --muted: #f0f0f0;
+    --muted-foreground: #646464;
+    --accent: rgb(32 32 32 / 0.05);
+    --accent-foreground: #202020;
+    --destructive: #ce2c31;
+    --border: #d9d9d9;
+    --input: #f0f0f0;
+    --ring: #838383;
     --chart-1: oklch(0.809 0.105 251.813);
     --chart-2: oklch(0.623 0.214 259.815);
     --chart-3: oklch(0.546 0.245 262.881);
     --chart-4: oklch(0.488 0.243 264.376);
     --chart-5: oklch(0.424 0.199 265.638);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --radius: 0.5rem;
+    --sidebar: #f9f9f9;
+    --sidebar-foreground: #202020;
+    --sidebar-primary: #202020;
+    --sidebar-primary-foreground: #fcfcfc;
+    --sidebar-accent: rgb(32 32 32 / 0.05);
+    --sidebar-accent-foreground: #202020;
+    --sidebar-border: #d9d9d9;
+    --sidebar-ring: #838383;
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    --background: #080808;
+    --foreground: #eeeeee;
+    --card: #191919;
+    --card-foreground: #eeeeee;
+    --popover: #191919;
+    --popover-foreground: #eeeeee;
+    --primary: #eeeeee;
+    --primary-foreground: #111111;
+    --secondary: #222222;
+    --secondary-foreground: #eeeeee;
+    --muted: #222222;
+    --muted-foreground: #b4b4b4;
+    --accent: rgb(238 238 238 / 0.06);
+    --accent-foreground: #eeeeee;
+    --destructive: #ff9592;
+    --border: #313131;
+    --input: #222222;
+    --ring: #7b7b7b;
     --chart-1: oklch(0.809 0.105 251.813);
     --chart-2: oklch(0.623 0.214 259.815);
     --chart-3: oklch(0.546 0.245 262.881);
     --chart-4: oklch(0.488 0.243 264.376);
     --chart-5: oklch(0.424 0.199 265.638);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar: #111111;
+    --sidebar-foreground: #eeeeee;
+    --sidebar-primary: #eeeeee;
+    --sidebar-primary-foreground: #111111;
+    --sidebar-accent: rgb(238 238 238 / 0.06);
+    --sidebar-accent-foreground: #eeeeee;
+    --sidebar-border: #313131;
+    --sidebar-ring: #7b7b7b;
+}
+
+/*
+ * Dark step-shift: a control on a raised surface (card, overlay) sits two
+ * steps above that surface, so it reads as pressable. Its outline in
+ * shadow-button is derived from this fill, so it follows too.
+ */
+.dark
+    :is(
+        [data-slot="card"],
+        [data-slot="table-container"],
+        [data-slot$="-content"],
+        [data-slot$="-popup"]
+    ) {
+    --secondary: #2a2a2a;
+    --muted: #2a2a2a;
+    --input: #2a2a2a;
+}
+
+/*
+ * Shadow recipes. Each one is a ring and a crisp 1px drop, plus at most one
+ * short drop. They compose with ring-* utilities through --tw-shadow.
+ * Light shadows use ink-12 (32 32 32); dark shadows are black and every
+ * dark edge is one solid 0.5px outline.
+ */
+@utility shadow-button {
+    --tw-shadow:
+        0 1px 2px 0 rgb(32 32 32 / 0.12), 0 0 0 1px rgb(32 32 32 / 0.08);
+    box-shadow:
+        var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow);
+
+    @variant dark {
+        --tw-shadow:
+            0 0 0 0.5px color-mix(in oklab, var(--secondary) 88%, white),
+            0 1px 2px 0 rgb(0 0 0 / 0.5);
+    }
+}
+
+/*
+ * Primary: a slight emboss in light, with no outline. A faint top highlight
+ * inside the fill and a short crisp drop. The black fill is its own edge.
+ * Dark keeps the skill's solid 0.5px outline in its own fill and the black
+ * drop (no lit top edge in dark).
+ */
+@utility shadow-primary {
+    --tw-shadow:
+        inset 0 1px 0 0 rgb(255 255 255 / 0.12),
+        0 1px 2px 0 rgb(32 32 32 / 0.16);
+    box-shadow:
+        var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow);
+
+    @variant dark {
+        --tw-shadow: 0 0 0 0.5px var(--primary), 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    }
+}
+
+@utility shadow-badge {
+    --tw-shadow:
+        0 1px 2px 0 color-mix(in srgb, currentColor 16%, transparent),
+        0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+    box-shadow:
+        var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow);
+
+    @variant dark {
+        --tw-shadow:
+            0 0 0 0.5px color-mix(in srgb, currentColor 34%, #000),
+            0 1px 2px 0 rgb(0 0 0 / 0.5);
+    }
+}
+
+@utility shadow-card {
+    --tw-shadow:
+        0 0 0 1px rgb(32 32 32 / 0.07), 0 1px 2px 0 rgb(32 32 32 / 0.12),
+        0 3px 4px -2px rgb(32 32 32 / 0.08);
+    box-shadow:
+        var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow);
+
+    @variant dark {
+        --tw-shadow:
+            0 0 0 0.5px #3a3a3a, 0 1px 2px 0 rgb(0 0 0 / 0.5),
+            0 3px 4px -2px rgb(0 0 0 / 0.4);
+    }
+}
+
+@utility shadow-table {
+    --tw-shadow: 0 1px 2px 0 rgb(32 32 32 / 0.12);
+    box-shadow:
+        var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow);
+
+    @variant dark {
+        --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    }
+}
+
+@utility shadow-menu {
+    --tw-shadow:
+        0 0 0 1px rgb(32 32 32 / 0.08), 0 1px 2px 0 rgb(32 32 32 / 0.12),
+        0 4px 8px -4px rgb(32 32 32 / 0.16);
+    box-shadow:
+        var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow);
+
+    @variant dark {
+        --tw-shadow:
+            0 0 0 0.5px #484848, 0 1px 2px 0 rgb(0 0 0 / 0.5),
+            0 4px 8px -4px rgb(0 0 0 / 0.5);
+    }
+}
+
+@utility shadow-modal {
+    --tw-shadow:
+        0 0 0 1px rgb(32 32 32 / 0.07), 0 1px 2px 0 rgb(32 32 32 / 0.14),
+        0 6px 8px -4px rgb(32 32 32 / 0.14);
+    box-shadow:
+        var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow);
+
+    @variant dark {
+        --tw-shadow:
+            0 0 0 0.5px #484848, 0 1px 2px 0 rgb(0 0 0 / 0.5),
+            0 6px 8px -4px rgb(0 0 0 / 0.5);
+    }
+}
+
+/*
+ * Touch: a small control keeps its look but gets an invisible 44×44 hit
+ * area on a coarse pointer. The element must be positioned (relative).
+ */
+@utility hit-area {
+    @media (pointer: coarse) {
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: max(100%, 44px);
+            height: max(100%, 44px);
+            translate: -50% -50%;
+        }
+    }
+}
+
+/*
+ * Focus ring fix. Tailwind's outline-none sets --tw-outline-style: none, and
+ * outline-2 reads that variable, so a focus-visible:outline-2 on a control
+ * that also has outline-none never shows. Keyboard focus (on the element, a
+ * descendant or an ancestor group) restores the solid style. Only elements
+ * with an outline width utility read this variable.
+ */
+:focus-visible,
+:focus-visible *,
+:has(:focus-visible) {
+    --tw-outline-style: solid;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring;
     }
-  body {
-    @apply bg-background text-foreground;
+    body {
+        @apply bg-background font-normal text-foreground antialiased;
     }
-  html {
-    @apply font-sans;
+    html {
+        @apply font-sans;
+    }
+
+    /*
+     * Reduced motion: travel, scale and blur become a plain crossfade.
+     * tw-animate-css reads these variables for every enter and exit.
+     */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            --tw-enter-scale: 1 !important;
+            --tw-exit-scale: 1 !important;
+            --tw-enter-translate-x: 0 !important;
+            --tw-enter-translate-y: 0 !important;
+            --tw-exit-translate-x: 0 !important;
+            --tw-exit-translate-y: 0 !important;
+            --tw-enter-blur: 0 !important;
+            --tw-exit-blur: 0 !important;
+            --tw-enter-rotate: 0 !important;
+            --tw-exit-rotate: 0 !important;
+        }
     }
 }

@@ -61,7 +61,7 @@ function CarouselContent({
   const { orientation, align } = React.useContext(CarouselLayoutContext)
 
   return (
-    <CarouselPrimitive.CarouselViewport className="overflow-hidden outline-none">
+    <CarouselPrimitive.CarouselViewport className="overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
       <CarouselPrimitive.CarouselContent
         className={cn(
           "flex",
@@ -105,7 +105,7 @@ function CarouselPrevious({
     <CarouselPrimitive.CarouselPrevious
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "absolute touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-50",
+        "absolute touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-40",
         orientation === "horizontal"
           ? "inset-y-0 -left-12 my-auto"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -132,7 +132,7 @@ function CarouselNext({
     <CarouselPrimitive.CarouselNext
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "absolute touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-50",
+        "absolute touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-40",
         orientation === "horizontal"
           ? "inset-y-0 -right-12 my-auto"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",

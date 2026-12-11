@@ -268,7 +268,7 @@ function ComponentCanvas({ groups }: ComponentCanvasProps) {
         aria-roledescription="canvas"
         aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight + - 0 1 Space"
         aria-description="Arrow keys move the view, plus and minus zoom, 1 fits all groups, 0 resets the view. Hold Space and drag to pan."
-        className="absolute inset-0 overflow-clip outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset data-panning:cursor-grabbing data-space:cursor-grab"
+        className="absolute inset-0 overflow-clip outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-panning:cursor-grabbing data-space:cursor-grab"
       >
         <div
           data-canvas-background
@@ -382,14 +382,14 @@ function CanvasControls({
     <div className="pointer-events-none absolute right-4 bottom-4 z-10 flex flex-col items-end gap-2">
       <p
         role="status"
-        className="max-w-80 rounded-md bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md ring-1 ring-foreground/10 empty:hidden"
+        className="max-w-80 rounded-lg bg-popover px-3 py-2 text-xs text-popover-foreground shadow-menu empty:hidden"
       >
         {status}
       </p>
       <div
         role="toolbar"
         aria-label="Canvas view"
-        className="pointer-events-auto flex items-center gap-1 rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10"
+        className="pointer-events-auto flex items-center gap-1 rounded-lg bg-popover p-1 text-popover-foreground shadow-menu"
       >
         <Button
           variant="ghost"

@@ -47,9 +47,14 @@ function PaginationLink({
 }: PaginationLinkProps) {
   return (
     <Button
-      variant={isActive ? "outline" : "ghost"}
+      variant="ghost"
       size={size}
-      className={cn(className)}
+      className={cn(
+        "tabular-nums",
+        isActive &&
+          "bg-secondary shadow-button hover:bg-[color-mix(in_oklab,var(--secondary)_96%,var(--foreground))]",
+        className
+      )}
       render={
         <a
           aria-current={isActive ? "page" : undefined}
@@ -107,7 +112,7 @@ function PaginationEllipsis({
       aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
-        "flex size-9 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
+        "flex size-9 items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

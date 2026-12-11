@@ -46,11 +46,11 @@ function ComboboxTrigger({
 }) {
   return (
     <ComboboxPrimitive.ComboboxTrigger
-      className={cn("[&_svg:not([class*='size-'])]:size-4", className)}
+      className={cn("group/combobox-trigger [&_svg:not([class*='size-'])]:size-4", className)}
       {...props}
     >
       {children}
-      <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} className="pointer-events-none size-4 text-muted-foreground" />
+      <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} className="pointer-events-none size-4 text-muted-foreground transition-[rotate] duration-150 ease-out group-data-open/combobox-trigger:rotate-180 motion-reduce:transition-none" />
     </ComboboxPrimitive.ComboboxTrigger>
   )
 }
@@ -89,7 +89,7 @@ function ComboboxInput({
         render={
           <input
             data-slot="input-group-control"
-            className="h-9 w-full min-w-0 flex-1 rounded-none border-0 border-input bg-transparent px-2.5 py-1 text-base shadow-none ring-0 transition-[color,box-shadow] outline-none file:h-7 file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-0 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-0 aria-invalid:ring-destructive/20 md:text-sm dark:bg-transparent dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+            className="h-9 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-3 py-1 text-sm shadow-none ring-0 transition-[color] duration-150 ease-out outline-none file:h-7 file:text-sm file:font-medium placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-60 pointer-coarse:h-11 pointer-coarse:text-base"
           />
         }
         {...props}
@@ -98,10 +98,10 @@ function ComboboxInput({
         {showTrigger && (
           <ComboboxPrimitive.ComboboxTrigger
             render={<InputGroupButton size="icon-xs" variant="ghost" />}
-            className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent [&_svg:not([class*='size-'])]:size-4"
+            className="group/combobox-trigger group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent [&_svg:not([class*='size-'])]:size-4"
             disabled={disabled}
           >
-            <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} className="pointer-events-none size-4 text-muted-foreground" />
+            <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} className="pointer-events-none size-4 text-muted-foreground transition-[rotate] duration-150 ease-out group-data-open/combobox-trigger:rotate-180 motion-reduce:transition-none" />
           </ComboboxPrimitive.ComboboxTrigger>
         )}
         {showClear && <ComboboxClear disabled={disabled} />}
@@ -139,7 +139,7 @@ function ComboboxContent({
           : anchor
       }
       data-chips={!!anchor}
-      className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[chips=true]:min-w-(--anchor-width) data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+      className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-menu transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:duration-120 motion-reduce:transition-[opacity] motion-reduce:data-starting-style:scale-100 motion-reduce:data-ending-style:scale-100 data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:min-h-8 *:data-[slot=input-group]:rounded-sm", className )}
       {...props}
     />
   )
@@ -159,7 +159,7 @@ function ComboboxList({
   return (
     <ComboboxPrimitive.ComboboxList
       className={cn(
-        "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 [--available-height:inherit] data-empty:p-0",
+        "no-scrollbar flex max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 flex-col gap-0.5 overflow-y-auto overscroll-contain p-1 [--available-height:inherit] data-empty:p-0",
         className
       )}
       {...props}
@@ -184,13 +184,14 @@ function ComboboxItem({
   return (
     <ComboboxPrimitive.ComboboxItem
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex min-h-9 w-full shrink-0 cursor-default items-center gap-2 rounded-sm px-2 py-2 text-sm outline-hidden transition-colors duration-150 ease-out select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground not-in-[[aria-multiselectable=true]]:data-selected:bg-foreground/10 not-in-[[aria-multiselectable=true]]:data-selected:text-foreground in-[[aria-multiselectable=true]]:pr-8 data-disabled:pointer-events-none data-disabled:opacity-60 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     >
       {children}
-      <ComboboxPrimitive.ComboboxItemIndicator className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
+      {/* The tick shows only in a multiple combobox. A single choice shows its chosen item by its fill. */}
+      <ComboboxPrimitive.ComboboxItemIndicator className="pointer-events-none absolute right-2 hidden size-4 items-center justify-center in-[[aria-multiselectable=true]]:flex">
         <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} className="pointer-events-none" />
       </ComboboxPrimitive.ComboboxItemIndicator>
     </ComboboxPrimitive.ComboboxItem>
@@ -202,7 +203,10 @@ function ComboboxGroup({
   ...props
 }: React.ComponentProps<typeof ComboboxPrimitive.ComboboxGroup>) {
   return (
-    <ComboboxPrimitive.ComboboxGroup className={cn(className)} {...props} />
+    <ComboboxPrimitive.ComboboxGroup
+      className={cn("flex flex-col gap-0.5", className)}
+      {...props}
+    />
   )
 }
 
@@ -239,7 +243,7 @@ function ComboboxSeparator({
 }: React.ComponentProps<typeof ComboboxPrimitive.ComboboxSeparator>) {
   return (
     <ComboboxPrimitive.ComboboxSeparator
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      className={cn("-mx-1 my-0.5 h-[0.5px] shrink-0 bg-border", className)}
       {...props}
     />
   )
@@ -252,7 +256,7 @@ function ComboboxChips({
   return (
     <ComboboxPrimitive.ComboboxChips
       className={cn(
-        "flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1.5 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+        "flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border-0 bg-input px-3 py-1.5 text-sm transition-[color,background-color,box-shadow] duration-150 ease-out focus-within:bg-[color-mix(in_oklab,var(--input)_94%,var(--foreground))] has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-aria-invalid:ring-1 has-aria-invalid:ring-destructive has-data-[slot=combobox-chip]:px-1.5 pointer-coarse:min-h-11 pointer-coarse:text-base",
         className
       )}
       {...props}
@@ -276,7 +280,7 @@ function ComboboxChip({
   return (
     <ComboboxPrimitive.ComboboxChip
       className={cn(
-        "flex h-[calc(--spacing(5.5))] w-fit items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=button]:pr-0 has-data-[slot=combobox-chip-remove]:pr-0",
+        "flex h-[calc(--spacing(5.5))] w-fit items-center justify-center gap-1 rounded-sm bg-secondary px-1.5 text-xs font-medium whitespace-nowrap text-foreground shadow-button has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-60 has-data-[slot=button]:pr-0 has-data-[slot=combobox-chip-remove]:pr-0",
         className
       )}
       {...props}

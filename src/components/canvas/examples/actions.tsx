@@ -316,7 +316,7 @@ export function ToggleGroupExamples() {
 export function BadgeExamples() {
   return (
     <>
-      <Comparison title="Style · variant" columns={6}>
+      <Comparison title="Style · variant" columns={9}>
         {variants.badge.variant.map((variant) => (
           <Slot key={variant} label={`variant="${variant}"`}>
             <Badge variant={variant}>Beta</Badge>

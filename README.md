@@ -5,12 +5,65 @@ all 62 components in `src/components/ui` on one canvas. You can pan and zoom
 the canvas. Every example is a live component: you can click it, type in it,
 and open its popups.
 
-![The Button, Button Group, Combobox, Radio Group and Native Select groups at 57% zoom](docs/canvas-detail.png)
+![The Button, Button Group, Combobox, Radio Group and Native Select groups at 57% zoom, in the light theme](docs/canvas-detail.png)
 
 ![The full canvas, zoomed out to fit all groups](docs/canvas-overview.png)
 
-Built with React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, and
-[UI SDK](https://ui-sdk.dev).
+Built with React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui,
+[UI SDK](https://ui-sdk.dev), [Motion](https://motion.dev), and
+[Sonner](https://sonner.emilkowal.ski).
+
+## Design system
+
+The components use a tactile style: a soft grey ground, white surfaces
+raised by a fine ring and a crisp drop, one black primary action, and
+controls that squeeze when you press them. Hierarchy comes from contrast
+steps, not from bold text or colour.
+
+- **Theme (`src/index.css`):** the shadcn tokens point at a 12-step grey
+  scale, in light and dark. The page ground is light grey; cards, menus and
+  dialogs are white. Body text is 13/20 in one weight (Inter Medium).
+  Controls have 6px corners; cards and overlays have 8px corners.
+- **Shadows:** seven utilities, each with its own dark value: `shadow-button`,
+  `shadow-primary`, `shadow-badge`, `shadow-card`, `shadow-table`,
+  `shadow-menu` and `shadow-modal`. In dark mode, every edge is one solid
+  0.5px outline.
+- **Fields** are wells: a grey fill with no border. Keyboard focus shows a
+  2px ring on every control.
+- **Colour** carries meaning only. Badge and Alert have `success`,
+  `warning` and `info` variants.
+- **Touch:** the `hit-area` utility gives a small control an invisible
+  44×44px tap target on a touch screen.
+
+### Motion
+
+- One strong ease-out curve, `cubic-bezier(0.23, 1, 0.32, 1)`, is Tailwind's
+  `ease-out`. Nothing uses `transition: all`, and every transition has a
+  reduced-motion version.
+- Menus, popovers, selects and tooltips open from 97% scale in 150ms and
+  close in 120ms. Dialogs rise 16px with a 4px blur in 240ms. These are
+  CSS transitions on UI SDK's `data-starting-style` and `data-ending-style`,
+  so a quick reopen does not restart.
+- Springs come from Motion. The values are in `src/lib/motion.ts`:
+  - Tabs and segmented toggle groups have one sliding pill
+    (`src/lib/sliding-pill.tsx`). It measures in layout pixels, so it lands
+    in the right place at any canvas zoom.
+  - The switch knob springs between the ends of its track.
+  - The canvas camera pans with a spring that has no bounce.
+
+### Sidebar geometry
+
+The sidebar takes all its sizes from five CSS variables on its wrapper:
+`--sb-pad`, `--sb-icon`, `--sb-gap`, `--sb-row` and `--sb-radius`. The other
+sizes are calculated from these. Change `--sb-row` (28px, 32px or 40px) to
+change the density, and the alignment stays correct:
+
+- every icon centres on one vertical line, and every label starts on one
+  edge;
+- counts and row actions centre on the mirrored line at the right;
+- rows touch, and space separates the groups;
+- the sidebar header, the sidebar footer and the page's top bar are the same
+  height (`--sb-band`).
 
 ## Start
 
@@ -73,7 +126,10 @@ src/
 │   ├── theme-provider.tsx
 │   └── ui/                    The shadcn/ui components
 ├── hooks/
-└── lib/
+├── lib/
+│   ├── motion.ts              Spring and easing values
+│   └── sliding-pill.tsx       The sliding selection pill (tabs, toggles)
+└── index.css                  Theme tokens and shadow utilities
 ```
 
 The canvas only uses the components. The components do not import canvas
@@ -87,10 +143,13 @@ code, and the canvas does not change them.
    npx shadcn@latest add <name>
    ```
 
-2. Write its examples in a file in `src/components/canvas/examples/`.
-3. Add a group for it in `src/components/canvas/groups.tsx`. The key is the
+2. The new file comes in the stock shadcn style. Restyle it to match the
+   [design system](#design-system): use the shadow utilities and not
+   borders, and use transitions (not keyframes) for popups.
+3. Write its examples in a file in `src/components/canvas/examples/`.
+4. Add a group for it in `src/components/canvas/groups.tsx`. The key is the
    file name, for example `"button-group"`.
-4. If the component has variants, add them to
+5. If the component has variants, add them to
    `src/components/canvas/variants.ts` with `every<...>()`.
 
 ### Coverage checks
@@ -103,8 +162,10 @@ code, and the canvas does not change them.
 
 ## Known limits
 
-- **Toast:** `ToastRegion` is always at the bottom right, so the canvas does
-  not compare toast placements.
+- **Toast:** toasts use [Sonner](https://sonner.emilkowal.ski). The one
+  `Toaster` (`src/components/ui/sonner.tsx`) is mounted in `App`, outside the
+  canvas, and is always at the bottom centre, so the canvas does not compare
+  toast placements.
 - **Navigation Menu:** give `NavigationMenuContent` a width (for example
   `className="w-max"`). If you do not, the menu panel stays at the first
   size it measures and cuts off its content.

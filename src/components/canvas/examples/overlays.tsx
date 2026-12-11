@@ -126,7 +126,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { createToaster, Toaster } from "@/components/ui/toast"
+import { toast } from "sonner"
 import {
   Tooltip,
   TooltipContent,
@@ -595,7 +595,7 @@ function AccountMenuItems() {
       </DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
       <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
-        <DropdownMenuLabel inset>Panel position</DropdownMenuLabel>
+        <DropdownMenuLabel>Panel position</DropdownMenuLabel>
         <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
         <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
       </DropdownMenuRadioGroup>
@@ -675,7 +675,7 @@ export function ContextMenuExamples() {
     <Comparison title="Composition" columns={2}>
       <Slot label="right-click or long-press the area" layout="stretch">
         <ContextMenu>
-          <ContextMenuTrigger className="flex h-40 items-center justify-center rounded-lg border border-dashed text-sm">
+          <ContextMenuTrigger className="flex h-40 items-center justify-center rounded-lg bg-muted text-sm text-muted-foreground">
             Right-click here
           </ContextMenuTrigger>
           <ContextMenuContent className="w-56">
@@ -703,7 +703,7 @@ export function ContextMenuExamples() {
             </ContextMenuCheckboxItem>
             <ContextMenuSeparator />
             <ContextMenuRadioGroup value={person} onValueChange={setPerson}>
-              <ContextMenuLabel inset>People</ContextMenuLabel>
+              <ContextMenuLabel>People</ContextMenuLabel>
               <ContextMenuRadioItem value="ada">Ada</ContextMenuRadioItem>
               <ContextMenuRadioItem value="grace">Grace</ContextMenuRadioItem>
             </ContextMenuRadioGroup>
@@ -837,30 +837,21 @@ export function CommandExamples() {
   )
 }
 
-type ToasterApi = ReturnType<typeof createToaster>
-
-// A toaster for this canvas only, so no toast reaches the module-level
-// queue. Its toasts are dismissed when the canvas unmounts.
-function useLocalToaster() {
-  const [toaster] = React.useState(() => createToaster<unknown>())
-
-  React.useEffect(() => () => toaster.dismiss(), [toaster])
-
-  return toaster
-}
-
-function ToastTypeButtons({ toaster }: { toaster: ToasterApi }) {
+// Toasts use Sonner. The one <Toaster /> is mounted in App, outside the
+// canvas, because it is position:fixed. No placement comparison: the
+// project's Toaster is always at the bottom centre.
+export function ToastExamples() {
   return (
-    <>
+    <Comparison title="Type" columns={4}>
       <Slot label="toast()">
-        <Button variant="outline" onClick={() => toaster("Event created")}>
+        <Button variant="outline" onClick={() => toast("Event created")}>
           Show toast
         </Button>
       </Slot>
       <Slot label="toast.success()">
         <Button
           variant="outline"
-          onClick={() => toaster.success("Changes saved")}
+          onClick={() => toast.success("Changes saved")}
         >
           Show toast
         </Button>
@@ -868,7 +859,7 @@ function ToastTypeButtons({ toaster }: { toaster: ToasterApi }) {
       <Slot label="toast.info()">
         <Button
           variant="outline"
-          onClick={() => toaster.info("A new version is available")}
+          onClick={() => toast.info("A new version is available")}
         >
           Show toast
         </Button>
@@ -876,7 +867,7 @@ function ToastTypeButtons({ toaster }: { toaster: ToasterApi }) {
       <Slot label="toast.warning()">
         <Button
           variant="outline"
-          onClick={() => toaster.warning("Storage is almost full")}
+          onClick={() => toast.warning("Storage is almost full")}
         >
           Show toast
         </Button>
@@ -884,7 +875,7 @@ function ToastTypeButtons({ toaster }: { toaster: ToasterApi }) {
       <Slot label="toast.error()">
         <Button
           variant="outline"
-          onClick={() => toaster.error("Couldn't save changes")}
+          onClick={() => toast.error("Couldn't save changes")}
         >
           Show toast
         </Button>
@@ -893,9 +884,9 @@ function ToastTypeButtons({ toaster }: { toaster: ToasterApi }) {
         <Button
           variant="outline"
           onClick={() => {
-            const id = toaster.loading("Uploading report.pdf…")
+            const id = toast.loading("Uploading report.pdf…")
             window.setTimeout(() => {
-              toaster.update(id, { title: "Report uploaded", type: "success" })
+              toast.success("Report uploaded", { id })
             }, 1500)
           }}
         >
@@ -906,11 +897,11 @@ function ToastTypeButtons({ toaster }: { toaster: ToasterApi }) {
         <Button
           variant="outline"
           onClick={() =>
-            toaster("Event created", {
+            toast("Event created", {
               description: "Friday, October 16 at 10:00",
               action: {
                 label: "Undo",
-                onAction: () => toaster("Event removed"),
+                onClick: () => toast("Event removed"),
               },
             })
           }
@@ -918,23 +909,6 @@ function ToastTypeButtons({ toaster }: { toaster: ToasterApi }) {
           Show toast
         </Button>
       </Slot>
-    </>
-  )
-}
-
-// No placement comparison: the project's ToastRegion pins itself to the
-// bottom right with its own classes, so `side` and `align` do not move it
-// on screen. Showing them side by side would look like a variant that does
-// not exist.
-export function ToastExamples() {
-  const toaster = useLocalToaster()
-
-  return (
-    <>
-      <Comparison title="Type" columns={4}>
-        <ToastTypeButtons toaster={toaster} />
-      </Comparison>
-      <Toaster toaster={toaster} />
-    </>
+    </Comparison>
   )
 }

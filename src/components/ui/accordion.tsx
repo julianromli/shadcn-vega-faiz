@@ -30,7 +30,7 @@ function AccordionItem({
 }: React.ComponentProps<typeof AccordionItemPrimitive>) {
   return (
     <AccordionItemPrimitive
-      className={cn("not-last:border-b", className)}
+      className={cn("not-last:border-b-[0.5px]", className)}
       {...props}
     />
   )
@@ -47,14 +47,18 @@ function AccordionTrigger({
     <AccordionHeaderPrimitive className="flex">
       <AccordionTriggerPrimitive
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-md border border-transparent py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:after:border-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+          "group/accordion-trigger relative flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium transition-colors duration-150 ease-out outline-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-60 **:data-[slot=accordion-trigger-icon]:size-4",
           className
         )}
         {...props}
       >
         {children}
-        <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden" />
-        <HugeiconsIcon icon={ArrowUp01Icon} strokeWidth={2} data-slot="accordion-trigger-icon" className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline" />
+        {/* A disclosure chevron doesn't turn: the down and up icons share one
+            cell and crossfade through a 4px blur. */}
+        <span className="pointer-events-none ml-auto grid shrink-0 *:[grid-area:1/1]">
+          <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 text-muted-foreground transition-[opacity,filter] duration-200 ease-out group-aria-expanded/accordion-trigger:opacity-0 group-aria-expanded/accordion-trigger:blur-[4px] motion-reduce:transition-none" />
+          <HugeiconsIcon icon={ArrowUp01Icon} strokeWidth={2} data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 text-foreground opacity-0 blur-[4px] transition-[opacity,filter] duration-200 ease-out group-aria-expanded/accordion-trigger:opacity-100 group-aria-expanded/accordion-trigger:blur-none motion-reduce:transition-none" />
+        </span>
       </AccordionTriggerPrimitive>
     </AccordionHeaderPrimitive>
   )
@@ -69,12 +73,12 @@ function AccordionContent({
 }) {
   return (
     <AccordionPanelPrimitive
-      className="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
+      className="h-(--accordion-panel-height) overflow-hidden text-sm transition-[height,opacity] duration-300 ease-out data-starting-style:h-0 data-starting-style:opacity-0 data-ending-style:h-0 data-ending-style:opacity-0 motion-reduce:transition-none"
       {...props}
     >
       <div
         className={cn(
-          "h-(--accordion-panel-height) pt-0 pb-4 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+          "pt-0 pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

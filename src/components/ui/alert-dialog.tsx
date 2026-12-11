@@ -23,7 +23,7 @@ function AlertDialogOverlay({
   return (
     <AlertDialogPrimitive.AlertDialogBackdrop
       className={cn(
-        "fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards",
+        "fixed inset-0 isolate z-50 bg-black/30 transition-opacity duration-200 ease-out supports-backdrop-filter:backdrop-blur-[2px] dark:bg-black/90 data-starting-style:opacity-0 data-ending-style:opacity-0",
         className
       )}
       {...props}
@@ -44,7 +44,7 @@ function AlertDialogContent({
       <AlertDialogPrimitive.AlertDialogContent
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-6 rounded-xl bg-popover p-6 text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:zoom-out-95",
+          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg bg-popover p-5 text-popover-foreground shadow-modal transition-[opacity,transform,filter] duration-240 ease-out outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg data-starting-style:opacity-0 data-starting-style:[transform:translateY(16px)] data-starting-style:blur-[4px] data-ending-style:opacity-0 data-ending-style:[transform:translateY(16px)] data-ending-style:blur-[4px] data-ending-style:duration-200 motion-reduce:transition-[opacity] motion-reduce:duration-200 motion-reduce:data-starting-style:[transform:none] motion-reduce:data-starting-style:blur-none motion-reduce:data-ending-style:[transform:none] motion-reduce:data-ending-style:blur-none",
           className
         )}
         {...props}
@@ -108,7 +108,7 @@ function AlertDialogTitle({
   return (
     <AlertDialogPrimitive.AlertDialogTitle
       className={cn(
-        "font-heading text-lg font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+        "font-heading text-base leading-6 font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
         className
       )}
       {...props}
@@ -131,14 +131,24 @@ function AlertDialogDescription({
   )
 }
 
+// Inside a confirm dialog the destructive button is the final confirm: a
+// solid red fill, not the white button with red text used elsewhere.
+const destructiveConfirm =
+  "bg-red-600 text-white hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-500"
+
 function AlertDialogAction({
   className,
+  variant,
   ...props
 }: React.ComponentProps<typeof Button>) {
   return (
     <Button
       data-slot="alert-dialog-action"
-      className={cn(className)}
+      variant={variant}
+      className={cn(
+        variant === "destructive" && destructiveConfirm,
+        className
+      )}
       {...props}
     />
   )
@@ -154,7 +164,13 @@ function AlertDialogCancel({
   return (
     <AlertDialogPrimitive.AlertDialogClose
       className={cn(className)}
-      render={<Button variant={variant} size={size} />}
+      render={
+        <Button
+          variant={variant}
+          size={size}
+          className={cn(variant === "destructive" && destructiveConfirm)}
+        />
+      }
       {...props}
     />
   )

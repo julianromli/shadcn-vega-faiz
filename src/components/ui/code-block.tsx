@@ -9,14 +9,12 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Tick02Icon, Copy01Icon } from "@hugeicons/core-free-icons"
 
 const codeBlockVariants = cva(
-  "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs",
+  "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg bg-card text-sm shadow-card has-[>[data-slot=code-block-content]:focus-visible]:outline-2 has-[>[data-slot=code-block-content]:focus-visible]:outline-offset-2 has-[>[data-slot=code-block-content]:focus-visible]:outline-ring data-[size=sm]:text-xs",
   {
     variants: {
       variant: {
-        default:
-          "border border-input text-foreground has-[>[data-slot=code-block-content]:focus-visible]:border-ring dark:bg-input/30",
-        destructive:
-          "border border-destructive/30 text-destructive dark:border-destructive/40",
+        default: "text-foreground",
+        destructive: "text-destructive",
       },
     },
     defaultVariants: {
@@ -77,7 +75,7 @@ function CodeBlockActions({
     <div
       data-slot="code-block-actions"
       className={cn(
-        "-my-1 ms-auto -me-1.5 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-3 [[data-slot=code-block]>&]:top-3 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-foreground/10",
+        "-my-1 ms-auto -me-1.5 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-3 [[data-slot=code-block]>&]:top-3 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:duration-150 [[data-slot=code-block]>&]:ease-out [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-secondary [[data-slot=code-block]>&]:*:[button]:shadow-button",
         className
       )}
       {...props}
@@ -93,14 +91,23 @@ function CodeBlockCopyButton({
   onClick,
   ...props
 }: React.ComponentProps<typeof Button> & { value: string }) {
+  // The tick shows on the click itself, before the clipboard answers, and
+  // holds for 1000ms. If the clipboard is missing or refuses, the icon comes
+  // straight back: never a tick for a copy that didn't happen. Screen
+  // readers hear "Copied" only once the clipboard has said yes.
   const [copied, setCopied] = React.useState(false)
+  const [confirmed, setConfirmed] = React.useState(false)
+  const attempt = React.useRef(0)
 
   React.useEffect(() => {
     if (!copied) {
       return
     }
 
-    const timeout = setTimeout(() => setCopied(false), 2000)
+    const timeout = setTimeout(() => {
+      setCopied(false)
+      setConfirmed(false)
+    }, 1000)
     return () => clearTimeout(timeout)
   }, [copied])
 
@@ -115,21 +122,54 @@ function CodeBlockCopyButton({
         className={cn(className)}
         onClick={(event, details) => {
           onClick?.(event, details)
+          const id = ++attempt.current
+          const revert = () => {
+            if (id === attempt.current) {
+              setCopied(false)
+              setConfirmed(false)
+            }
+          }
+
+          if (!navigator.clipboard?.writeText) {
+            revert()
+            return
+          }
+
+          setCopied(true)
           navigator.clipboard
             .writeText(value)
-            .then(() => setCopied(true))
-            .catch(() => {})
+            .then(() => {
+              if (id === attempt.current) {
+                setConfirmed(true)
+              }
+            })
+            .catch(revert)
         }}
         {...props}
       >
-        {copied ? (
-          <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} />
-        ) : (
-          <HugeiconsIcon icon={Copy01Icon} strokeWidth={2} />
-        )}
+        {/* Icon to tick: both share one cell and crossfade with a scale of
+            .5 to 1 over 200ms. Reduced motion: the crossfade only. */}
+        <span className="grid *:[grid-area:1/1]">
+          <HugeiconsIcon
+            icon={Copy01Icon}
+            strokeWidth={2}
+            className={cn(
+              "transition-[opacity,scale] duration-200 ease-out motion-reduce:scale-100 motion-reduce:transition-[opacity]",
+              copied && "scale-50 opacity-0"
+            )}
+          />
+          <HugeiconsIcon
+            icon={Tick02Icon}
+            strokeWidth={2}
+            className={cn(
+              "transition-[opacity,scale] duration-200 ease-out motion-reduce:scale-100 motion-reduce:transition-[opacity]",
+              !copied && "scale-50 opacity-0"
+            )}
+          />
+        </span>
       </Button>
       <span aria-live="polite" className="sr-only">
-        {copied ? "Copied" : ""}
+        {copied && confirmed ? "Copied" : ""}
       </span>
     </>
   )
@@ -186,7 +226,8 @@ const codeBlockLineVariants = cva(
       variant: {
         default: "",
         added: "bg-muted after:content-['+']",
-        removed: "bg-destructive/10 after:text-destructive after:content-['−']",
+        removed:
+          "bg-red-50 after:text-destructive after:content-['−'] dark:bg-red-950/60",
         highlighted: "bg-muted",
       },
     },

@@ -398,7 +398,7 @@ export function EmptyExamples() {
       <Comparison title="Media · EmptyMedia variant" columns={2}>
         {variants.emptyMedia.variant.map((variant) => (
           <Slot key={variant} label={`variant="${variant}"`} layout="stretch">
-            <Empty className="border border-dashed">
+            <Empty className="rounded-lg bg-background">
               <EmptyHeader>
                 <EmptyMedia variant={variant}>
                   <HugeiconsIcon icon={InboxIcon} strokeWidth={2} />

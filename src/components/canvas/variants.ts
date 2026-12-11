@@ -107,10 +107,26 @@ export const variants = {
   badge: {
     variant: every<
       NonNullable<VariantProps<typeof badgeVariants>["variant"]>
-    >()(["default", "secondary", "destructive", "outline", "ghost", "link"]),
+    >()([
+      "default",
+      "secondary",
+      "destructive",
+      "outline",
+      "ghost",
+      "link",
+      "success",
+      "warning",
+      "info",
+    ]),
   },
   alert: {
-    variant: every<Prop<typeof Alert, "variant">>()(["default", "destructive"]),
+    variant: every<Prop<typeof Alert, "variant">>()([
+      "default",
+      "destructive",
+      "success",
+      "warning",
+      "info",
+    ]),
   },
   toggle: {
     variant: every<

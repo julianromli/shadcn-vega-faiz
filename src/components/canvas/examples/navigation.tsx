@@ -277,7 +277,7 @@ function SampleSidebarBody() {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" tooltip="Acme Inc">
+            <SidebarMenuButton tooltip="Acme Inc">
               <Avatar size="sm">
                 <AvatarFallback>AI</AvatarFallback>
               </Avatar>
@@ -354,7 +354,9 @@ function SidebarFrame({
       <SidebarProvider defaultOpen={defaultOpen} className="h-full min-h-0">
         {side === "right" ? null : sidebar}
         <SidebarInset className="min-h-0">
-          <header className="flex h-12 items-center gap-2 border-b px-3">
+          {/* The top bar shares the sidebar header's band, so their
+              midlines line up. */}
+          <header className="flex h-(--sb-band) items-center gap-2 border-b-[0.5px] px-(--sb-pad)">
             <SidebarTrigger />
             <span className="text-sm font-medium">Dashboard</span>
           </header>

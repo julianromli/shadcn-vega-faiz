@@ -20,7 +20,7 @@ function InputOTP({
   return (
     <OTPInputPrimitive.OTPInput
       className={cn(
-        "flex items-center gap-2 has-disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "flex items-center gap-2 has-disabled:opacity-60 data-disabled:cursor-not-allowed data-disabled:opacity-60",
         containerClassName,
         className
       )}
@@ -36,7 +36,7 @@ function InputOTPGroup({
   return (
     <OTPInputPrimitive.OTPInputGroup
       className={cn(
-        "flex items-center rounded-md has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
+        "flex items-center gap-1.5 rounded-md",
         className
       )}
       {...props}
@@ -51,7 +51,7 @@ function InputOTPSlot({
   return (
     <OTPInputPrimitive.OTPInputSlot
       className={cn(
-        "relative flex size-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-3 data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:bg-input/30 dark:data-[active=true]:aria-invalid:ring-destructive/40",
+        "relative flex size-9 items-center justify-center rounded-md border-0 bg-input text-sm tabular-nums transition-[background-color,box-shadow] duration-150 ease-out outline-none aria-invalid:ring-1 aria-invalid:ring-destructive data-[active=true]:z-10 data-[active=true]:bg-[color-mix(in_oklab,var(--input)_94%,var(--foreground))] data-[active=true]:ring-2 data-[active=true]:ring-ring data-[active=true]:aria-invalid:ring-destructive pointer-coarse:size-11 pointer-coarse:text-base",
         className
       )}
       render={(slotProps, state) => (
