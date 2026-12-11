@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "component-canvas": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "computedHash": "9421fe57a5026408838ef15c9dd16d73ccd6fdfed90de345faa26d17499f5771",
+      "skillPath": "skills/component-canvas/SKILL.md",
+      "source": "ibelick/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
