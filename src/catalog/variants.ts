@@ -1,4 +1,4 @@
-// The variant list for the component canvas. Every list takes its type from
+// The variant list for the component catalog. Every list takes its type from
 // the component's public props. `every<T>()` makes the type check fail when
 // a list leaves out a value the component supports, so a new variant in a
 // component shows up as a type error here.
@@ -73,7 +73,7 @@ function every<U extends string | number | boolean>() {
   ): L => list
 }
 
-// Every value the canvas shows. Popup placement uses the four physical
+// Every value the catalog shows. Popup placement uses the four physical
 // sides. `start`, `end`, `inline-start` and `inline-end` are
 // reading-direction names for left and right, so they are not repeated.
 const sides = [

@@ -9,9 +9,9 @@ import { TagInput } from "@/components/ui/tag-input"
 import { TextArea } from "@/components/ui/text-area"
 import { TextField } from "@/components/ui/text-field"
 import { TimePicker } from "@/components/ui/time-picker"
-import { Comparison, Slot } from "@/components/canvas/group"
-import { variants } from "@/components/canvas/variants"
-import { people } from "@/components/canvas/examples/fixtures"
+import { Comparison, Slot } from "@/catalog/frame"
+import { variants } from "@/catalog/variants"
+import { people } from "@/catalog/examples/fixtures"
 
 // Every date in the samples is fixed, so the examples look the same on
 // every day.

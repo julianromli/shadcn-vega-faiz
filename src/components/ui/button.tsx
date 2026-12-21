@@ -8,7 +8,7 @@ import { cn } from "cn"
 // Destructive is a white button with red text; the final confirm inside a
 // dialog uses a solid red fill at the call site.
 const buttonVariants = cva(
-  "group/button relative hit-area inline-flex shrink-0 items-center justify-center rounded-md border border-transparent text-sm font-medium tracking-[-0.01em] whitespace-nowrap transition-[color,background-color,box-shadow,scale,opacity] duration-150 ease-out outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:active:not-aria-[haspopup]:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 aria-invalid:ring-1 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative hit-area inline-flex shrink-0 items-center justify-center rounded-md border border-transparent text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow,scale,opacity] duration-150 ease-out outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:active:not-aria-[haspopup]:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 aria-invalid:ring-1 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -22,7 +22,7 @@ const buttonVariants = cva(
           "text-foreground hover:bg-accent aria-expanded:bg-accent",
         destructive:
           "bg-secondary text-destructive shadow-button hover:bg-[color-mix(in_oklab,var(--secondary)_96%,var(--foreground))] focus-visible:outline-destructive",
-        link: "text-primary underline-offset-4 hover:underline motion-safe:active:not-aria-[haspopup]:scale-100",
+        link: "text-primary link-underline motion-safe:active:not-aria-[haspopup]:scale-100",
       },
       size: {
         default:

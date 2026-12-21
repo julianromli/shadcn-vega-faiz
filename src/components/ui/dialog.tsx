@@ -126,7 +126,7 @@ function DialogTitle({
 }: React.ComponentProps<typeof DialogPrimitive.DialogTitle>) {
   return (
     <DialogPrimitive.DialogTitle
-      className={cn("font-heading text-base leading-6 font-medium", className)}
+      className={cn("font-heading text-base leading-6 font-medium text-balance", className)}
       {...props}
     />
   )
@@ -139,7 +139,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.DialogDescription
       className={cn(
-        "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "text-sm text-pretty text-muted-foreground *:[a]:link-underline *:[a]:hover:text-foreground",
         className
       )}
       {...props}

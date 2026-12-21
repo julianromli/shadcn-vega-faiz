@@ -123,7 +123,7 @@ function AlertDialogDescription({
   return (
     <AlertDialogPrimitive.AlertDialogDescription
       className={cn(
-        "text-sm text-balance text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "text-sm text-pretty text-muted-foreground *:[a]:link-underline *:[a]:hover:text-foreground",
         className
       )}
       {...props}

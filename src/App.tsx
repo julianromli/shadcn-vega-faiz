@@ -1,16 +1,9 @@
-import { ComponentCanvas } from "@/components/canvas/canvas"
-import { groups } from "@/components/canvas/groups"
-import { Toaster } from "@/components/ui/sonner"
+import { RouterProvider } from "@tanstack/react-router"
+
+import { router } from "@/catalog/router"
 
 export function App() {
-  return (
-    <>
-      <ComponentCanvas groups={groups} />
-      {/* Outside the canvas: the toaster is position:fixed, and a fixed
-          element inside the canvas's CSS transform would move with it. */}
-      <Toaster />
-    </>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App

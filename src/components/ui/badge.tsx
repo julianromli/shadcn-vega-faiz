@@ -27,7 +27,7 @@ const badgeVariants = cva(
           "bg-secondary text-foreground shadow-button [a]:hover:bg-[color-mix(in_oklab,var(--secondary)_96%,var(--foreground))]",
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-primary link-underline",
       },
     },
     defaultVariants: {

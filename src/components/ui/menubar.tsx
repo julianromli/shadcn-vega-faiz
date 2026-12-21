@@ -55,7 +55,7 @@ function MenubarTrigger({
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
       className={cn(
-        "flex items-center rounded-sm px-2 py-1 text-sm font-medium tracking-[-0.01em] transition-colors duration-150 ease-out outline-none select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-accent data-open:bg-accent",
+        "flex items-center rounded-sm px-2 py-1 text-sm font-medium transition-colors duration-150 ease-out outline-none select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-accent data-open:bg-accent",
         className
       )}
       {...props}

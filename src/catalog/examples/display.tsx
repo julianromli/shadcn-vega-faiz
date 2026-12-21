@@ -97,15 +97,15 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Comparison, Slot } from "@/components/canvas/group"
-import { variants } from "@/components/canvas/variants"
+import { Comparison, Slot } from "@/catalog/frame"
+import { variants } from "@/catalog/variants"
 import {
   AVATAR_IMAGE,
   LANDSCAPE_IMAGE,
   invoices,
   people,
   tags,
-} from "@/components/canvas/examples/fixtures"
+} from "@/catalog/examples/fixtures"
 
 export function AlertExamples() {
   return (
@@ -336,12 +336,10 @@ export function ItemExamples() {
       </Comparison>
       <Comparison title="Composition" columns={3}>
         <Slot label="render={<a />}" layout="stretch">
-          <Item variant="outline" render={<a href="#group-card" />}>
+          <Item variant="outline" render={<a href="/components/card" />}>
             <ItemContent>
               <ItemTitle>Go to Card</ItemTitle>
-              <ItemDescription>
-                Moves the camera to the Card group.
-              </ItemDescription>
+              <ItemDescription>Opens the Card page.</ItemDescription>
             </ItemContent>
             <ItemActions>
               <HugeiconsIcon
@@ -706,7 +704,7 @@ const slides = [1, 2, 3, 4, 5]
 
 function SlideCard({ number }: { number: number }) {
   return (
-    <div className="flex aspect-square items-center justify-center rounded-xl border bg-card text-3xl font-semibold">
+    <div className="flex aspect-square items-center justify-center rounded-xl border bg-card text-3xl font-medium">
       {number}
     </div>
   )

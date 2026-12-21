@@ -61,8 +61,8 @@ import {
 } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { Comparison, Slot } from "@/components/canvas/group"
-import { variants } from "@/components/canvas/variants"
+import { Comparison, Slot } from "@/catalog/frame"
+import { variants } from "@/catalog/variants"
 
 // Every date in the samples is fixed, so the examples look the same on
 // every day.

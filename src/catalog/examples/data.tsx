@@ -28,9 +28,9 @@ import {
   CodeBlockTitle,
 } from "@/components/ui/code-block"
 import { useHighlightedCode } from "@/hooks/use-highlighted-code"
-import { Comparison, Slot } from "@/components/canvas/group"
-import { variants } from "@/components/canvas/variants"
-import { visitors } from "@/components/canvas/examples/fixtures"
+import { Comparison, Slot } from "@/catalog/frame"
+import { variants } from "@/catalog/variants"
+import { visitors } from "@/catalog/examples/fixtures"
 
 const chartConfig = {
   desktop: { label: "Desktop", color: "var(--chart-2)" },
@@ -162,7 +162,7 @@ const SAMPLE_ERROR = `TypeError: Cannot read properties of undefined (reading 'n
     at main (index.ts:5:3)
 `
 
-function SampleCodeBlock({
+export function SampleCodeBlock({
   variant,
   size,
   code = SAMPLE_CODE,

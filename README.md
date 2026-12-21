@@ -1,13 +1,14 @@
 # shadcn-vega-faiz
 
-A component canvas for the shadcn/ui "vega" style. The main page (`/`) shows
-all 68 components in `src/components/ui` on one canvas. You can pan and zoom
-the canvas. Every example is a live component: you can click it, type in it,
-and open its popups.
+A component catalog for the shadcn/ui "vega" style, laid out like a design
+system's docs: a sidebar, one page per component, and foundation pages for
+the tokens. All 68 components in `src/components/ui` have a page. Every
+example is the live component: you can click it, type in it, and open its
+popups.
 
-![The Button, Button Group, Combobox, Radio Group and Native Select groups at 57% zoom, in the light theme](docs/canvas-detail.png)
+![The overview page: a card for each component with a live thumbnail](docs/catalog-overview.png)
 
-![The full canvas, zoomed out to fit all groups](docs/canvas-overview.png)
+![The Text Field page: one section per prop, each example labelled with its prop value](docs/catalog-component.png)
 
 Built with React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui,
 [UI SDK](https://ui-sdk.dev), [Motion](https://motion.dev),
@@ -27,8 +28,18 @@ Code). Use it when you add or restyle a component.
 
 - **Theme (`src/index.css`):** the shadcn tokens point at a 12-step grey
   scale, in light and dark. The page ground is light grey; cards, menus and
-  dialogs are white. Body text is 13/20 in one weight (Inter Medium).
-  Controls have 6px corners; cards and overlays have 8px corners.
+  dialogs are white. Controls have 6px corners; cards and overlays have 8px
+  corners.
+- **Type:** Inter with its optical-size axis, in one weight (Inter Medium,
+  `font-medium`; the other weight names keep their real values). Body and
+  controls are 13/20; captions (`text-xs`) are 11/16 with +0.02em tracking,
+  and the affectUI field hints follow them. Code, keys and values use
+  [Paper Mono](https://paper.design/mono) (`--font-mono`); inline `<code>`
+  is 0.95em of the text around it. `font-synthesis: none` stops fake
+  italics, and an `Inter Fallback` face matched to Inter's metrics keeps
+  lines in place while the font loads. Links in text use the
+  `link-underline` utility. The before/after for each of these is on
+  `/review/typography`.
 - **Shadows:** seven utilities, each with its own dark value: `shadow-button`,
   `shadow-primary`, `shadow-badge`, `shadow-card`, `shadow-table`,
   `shadow-menu` and `shadow-modal`. In dark mode, every edge is one solid
@@ -39,14 +50,18 @@ Code). Use it when you add or restyle a component.
   "clean" field: white with a hairline shadow, a firmer edge on hover and
   focus (no ring), and a red edge for an error. Fields are 32px (28px small,
   38px on touch). Field labels stay in the normal ink on an error; only the
-  12/16 message is red. Other controls show a 2px focus ring.
+  11/16 message is red. Other controls show a 2px focus ring.
 - **Text inputs and pickers** come from
   [affectUI](https://github.com/flohoeller/affectui), in its "clean" style:
   TextField, TextArea, OtpInput, NumberInput, TagInput, DatePicker,
   TimePicker, ColorPicker and Rating. Each one is a single file with its
   own CSS. `src/index.css` maps affectUI's `--aui-*` variables to the theme,
-  so they follow light and dark and use the grey focus colour. The files are
-  kept identical to affectUI (an ESLint override in `eslint.config.js` turns
+  so they follow light and dark and use the grey focus colour, and overrides
+  a few of their type values so they sit on the system's scale: caption
+  size, OTP digit weight, tag chip size, the Color Picker's hex value, and
+  16px tappable text on touch screens. It also fixes a TextField prefix made
+  only of punctuation (`./`), which affectUI renders reversed (`/.`). The
+  files themselves are kept identical to affectUI (an ESLint override in `eslint.config.js` turns
   off the rules their code does not follow), so you can update them with
   `npx shadcn add https://www.affectui.com/r/<name>-clean.json` and rename
   the file to `<name>.tsx`.
@@ -67,9 +82,8 @@ Code). Use it when you add or restyle a component.
 - Springs come from Motion. The values are in `src/lib/motion.ts`:
   - Tabs and segmented toggle groups have one sliding pill
     (`src/lib/sliding-pill.tsx`). It measures in layout pixels, so it lands
-    in the right place at any canvas zoom.
+    in the right place inside a scaled thumbnail too.
   - The switch knob springs between the ends of its track.
-  - The canvas camera pans with a spring that has no bounce.
 
 ### Sidebar geometry
 
@@ -104,56 +118,65 @@ Then open http://localhost:5173.
 | `bun run lint`      | Runs ESLint.                                  |
 | `bun run format`    | Formats the code with Prettier.               |
 
-## Use the canvas
+## Use the catalog
 
-Each component has one group. Each row in a group compares one prop. All
-other props, the text, and the icons stay the same. The label under each
-example shows the prop value.
+| Page                       | What it shows                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `/`                        | Overview: a card for each component with a live, non-interactive thumbnail.                             |
+| `/components/<name>`       | One component. Each section compares one prop; the label under each example shows the prop value.      |
+| `/foundations/colors`      | Each text role on each surface, with its contrast measured from the rendered text.                      |
+| `/foundations/typography`  | Each text style, with the typeface, size and line height read from the page.                            |
+| `/foundations/shape`       | Radii, a field and button nested in a card, and the seven shadows on their surfaces.                     |
+| `/foundations/motion`      | One tile per duration and easing, plus the springs. Tiles play only when pressed.                        |
+| `/foundations/example-screen` | A project settings screen built only from the system's components.                                  |
+| `/review/typography`       | The typography review, all applied: each finding before (the old system, reproduced) and after.      |
 
-| Action                | Mouse or trackpad                         | Keyboard (canvas has focus) |
-| --------------------- | ----------------------------------------- | --------------------------- |
-| Pan                   | Drag empty space, scroll, or Space + drag | Arrow keys (Shift: larger steps) |
-| Zoom                  | Ctrl or ⌘ + scroll, or pinch              | `+` and `-`                 |
-| Fit all groups        | Fit button (bottom right)                 | `1`                         |
-| Reset the view        | Reset button (bottom right)               | `0`                         |
-| Change the theme      | Theme button (bottom right)               | `d`                         |
+- `<name>` is the file name in `src/components/ui`, for example
+  `/components/button-group`. Any other name shows the 404 page.
+- The layout follows Geist's docs: one centred column with hairline edges,
+  a header band (name, search, theme), the sidebar beside the page, and
+  every page section in its own band.
+- Press ⌘K (Ctrl+K) or the search field in the header to jump to any page.
+  Below 768px the sidebar opens as a sheet from the button at the top left.
+- The switch at the top right picks the system, light or dark theme.
+- Every number on a foundation page (a hex value, a contrast ratio, a size,
+  a duration) is measured from a rendered element, so the pages follow the
+  tokens when they change.
 
-- On a touch screen, drag empty space to pan and pinch to zoom.
-- Canvas keys work only when the canvas itself has focus. In an example, all
-  keys go to the example.
-- When you move keyboard focus to an example outside the view, the canvas
-  moves to show it.
-- A link to `#group-<name>` (for example `#group-button`) moves the canvas to
-  that group. The canvas blocks all other links, so the page never changes.
-- The canvas saves the camera position in `localStorage`. It saves nothing
-  else.
+### Deploying
+
+The catalog is a single-page app with real URLs, so the host must serve
+`index.html` for every path (an SPA fallback). Without it, opening
+`/components/button` directly returns a 404 from the host.
 
 ## Project structure
 
 ```text
 src/
-├── App.tsx                    The main page. It shows the canvas.
+├── App.tsx                    Mounts the router
+├── catalog/
+│   ├── router.tsx             Routes (TanStack Router, code-based)
+│   ├── shell.tsx              Frame, header, ⌘K search, theme switch, sidebar, local links
+│   ├── registry.ts            One entry per component file: title, category, description, examples
+│   ├── foundations.ts         The foundation pages
+│   ├── covers.tsx             The overview thumbnails, one per component
+│   ├── frame.tsx              Sections (Comparison) and examples (Slot)
+│   ├── measure.ts             Reads colours, contrast and sizes from the page
+│   ├── variants.ts            The variant list
+│   ├── examples/              Example code and local sample data
+│   └── pages/                 Overview, component page, foundation pages, reviews, 404
 ├── components/
-│   ├── canvas/
-│   │   ├── canvas.tsx         Canvas shell, group layout, links, controls
-│   │   ├── use-canvas-camera.ts  Pan, zoom, pinch, keys, focus, saving
-│   │   ├── camera.ts          Camera math and storage
-│   │   ├── layout.ts          Group placement, no overlap
-│   │   ├── group.tsx          Group frame, comparison rows, example slots
-│   │   ├── groups.tsx         One group for each component file
-│   │   ├── variants.ts        The variant list
-│   │   └── examples/          Example code and local sample data
 │   ├── theme-provider.tsx
 │   └── ui/                    The shadcn/ui components
 ├── hooks/
 ├── lib/
 │   ├── motion.ts              Spring and easing values
 │   └── sliding-pill.tsx       The sliding selection pill (tabs, toggles)
-└── index.css                  Theme tokens and shadow utilities
+└── index.css                  Theme and type tokens, shadow and link utilities, affectUI overrides
 ```
 
-The canvas only uses the components. The components do not import canvas
-code, and the canvas does not change them.
+The catalog only uses the components. The components do not import catalog
+code, and the catalog does not change them.
 
 ## Add a component
 
@@ -166,11 +189,15 @@ code, and the canvas does not change them.
 2. The new file comes in the stock shadcn style. Restyle it to match the
    [design system](#design-system): use the shadow utilities and not
    borders, and use transitions (not keyframes) for popups.
-3. Write its examples in a file in `src/components/canvas/examples/`.
-4. Add a group for it in `src/components/canvas/groups.tsx`. The key is the
-   file name, for example `"button-group"`.
-5. If the component has variants, add them to
-   `src/components/canvas/variants.ts` with `every<...>()`.
+3. Write its examples in a file in `src/catalog/examples/`, one
+   `Comparison` per prop.
+4. Add an entry for it in `src/catalog/registry.ts`: title, category,
+   one-sentence description and examples. The key is the file name, for
+   example `"button-group"`, and it becomes the page's URL.
+5. Add a thumbnail for it in `src/catalog/covers.tsx`. The type check
+   fails until you do.
+6. If the component has variants, add them to `src/catalog/variants.ts`
+   with `every<...>()`.
 
 ### Coverage checks
 
@@ -178,26 +205,28 @@ code, and the canvas does not change them.
   the values that the component supports. The error names the missing
   values.
 - In development, the browser console shows an error when a file in
-  `src/components/ui` has no group, or a group has no file.
+  `src/components/ui` has no entry in `registry.ts`, or an entry has no
+  file.
 
 ## Known limits
 
 - **Toast:** toasts use [Sonner](https://sonner.emilkowal.ski). The one
-  `Toaster` (`src/components/ui/sonner.tsx`) is mounted in `App`, outside the
-  canvas, and is always at the bottom centre, so the canvas does not compare
-  toast placements.
+  `Toaster` (`src/components/ui/sonner.tsx`) is mounted in the catalog
+  shell and is always at the bottom centre, so the Sonner page does not
+  compare toast placements.
 - **Navigation Menu:** give `NavigationMenuContent` a width (for example
   `className="w-max"`). If you do not, the menu panel stays at the first
   size it measures and cuts off its content.
 - **Sidebar:**
   - It saves its open state in a `sidebar_state` cookie.
-  - All sidebar examples toggle together on Cmd/Ctrl+B.
+  - The catalog's own sidebar and all sidebar examples toggle together on
+    Cmd/Ctrl+B.
   - Below 768px, the sidebar becomes a sheet, so its examples look empty.
 - **The `d` key** changes the theme everywhere except in text fields. This
   includes letter answers in the Questionnaire.
-- **Popups and the canvas zoom:** popups open in the browser's top layer,
-  where the canvas transform does not reach. The canvas scales menus,
-  selects, popovers, tooltips and the affectUI date, time and color pickers
-  by its zoom, so they match their trigger. Dialogs and sheets stay at 100%.
+- **Message Scroller in a thumbnail:** its items use
+  `content-visibility: auto`, which Chrome never paints inside an `inert`
+  element. The overview thumbnail sets `content-visibility: visible` on its
+  items for that reason.
 - **affectUI NumberInput:** the field sizes itself to its value in `ch`
   units, so a value with a wide glyph (for example `25%`) can be cut off.

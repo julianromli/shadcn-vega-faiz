@@ -25,8 +25,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { Comparison, Slot } from "@/components/canvas/group"
-import { variants } from "@/components/canvas/variants"
+import { Comparison, Slot } from "@/catalog/frame"
+import { variants } from "@/catalog/variants"
 
 const LABEL = "Continue"
 
@@ -333,7 +333,7 @@ export function BadgeExamples() {
           </Badge>
         </Slot>
         <Slot label="render={<a />}">
-          <Badge render={<a href="#group-button" />}>Beta</Badge>
+          <Badge render={<a href="/components/button" />}>Beta</Badge>
         </Slot>
         <Slot label="with Spinner">
           <Badge variant="secondary">

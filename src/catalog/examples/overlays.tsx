@@ -132,9 +132,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { Comparison, Slot } from "@/components/canvas/group"
-import { variants } from "@/components/canvas/variants"
-import { AVATAR_IMAGE } from "@/components/canvas/examples/fixtures"
+import { Comparison, Slot } from "@/catalog/frame"
+import { variants } from "@/catalog/variants"
+import { AVATAR_IMAGE } from "@/catalog/examples/fixtures"
 
 // Every overlay example opens from the same kind of trigger: an outline
 // button. Only the prop under comparison changes.
@@ -380,7 +380,7 @@ function DrawerBody() {
         <DrawerTitle>Move goal</DrawerTitle>
         <DrawerDescription>Set your daily activity goal.</DrawerDescription>
       </DrawerHeader>
-      <div className="flex items-center justify-center p-4 text-5xl font-semibold tabular-nums">
+      <div className="flex items-center justify-center p-4 text-5xl font-medium tabular-nums">
         350
       </div>
       <DrawerFooter>
@@ -837,7 +837,7 @@ export function CommandExamples() {
 }
 
 // Toasts use Sonner. The one <Toaster /> is mounted in App, outside the
-// canvas, because it is position:fixed. No placement comparison: the
+// catalog shell, so every page shares it. No placement comparison: the
 // project's Toaster is always at the bottom centre.
 export function ToastExamples() {
   return (

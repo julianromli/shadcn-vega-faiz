@@ -57,7 +57,7 @@ function PopoverTitle({
 }: React.ComponentProps<typeof PopoverTitlePrimitive>) {
   return (
     <PopoverTitlePrimitive
-      className={cn("font-medium", className)}
+      className={cn("font-medium text-balance", className)}
       {...props}
     />
   )

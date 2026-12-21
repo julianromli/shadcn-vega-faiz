@@ -64,24 +64,26 @@ import {
   SidebarSeparator,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { Comparison, Slot } from "@/components/canvas/group"
-import { variants } from "@/components/canvas/variants"
+import { Comparison, Slot } from "@/catalog/frame"
+import { variants } from "@/catalog/variants"
 
-// Links inside the canvas: a link to "#group-<name>" moves the camera to that
-// group. The canvas blocks every other link, so nothing leaves the page.
+// Links between catalog pages: the catalog shell turns a click on a local
+// "/components/<name>" link into a router navigation, with no reload.
 
 export function BreadcrumbExamples() {
   return (
     <Comparison title="Composition" columns={3}>
-      <Slot label="links to canvas groups">
+      <Slot label="links to catalog pages">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#group-button">Button</BreadcrumbLink>
+              <BreadcrumbLink href="/components/button">Button</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="#group-input">Input</BreadcrumbLink>
+              <BreadcrumbLink href="/components/text-field">
+                Text Field
+              </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -94,7 +96,7 @@ export function BreadcrumbExamples() {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#group-button">Button</BreadcrumbLink>
+              <BreadcrumbLink href="/components/button">Button</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -107,7 +109,7 @@ export function BreadcrumbExamples() {
           </BreadcrumbList>
         </Breadcrumb>
       </Slot>
-      <Slot label="custom separator + external link (blocked)">
+      <Slot label="custom separator + external link">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -172,22 +174,22 @@ export function PaginationExamples() {
 const docs = [
   {
     title: "Button",
-    href: "#group-button",
+    href: "/components/button",
     description: "Actions in forms and dialogs.",
   },
   {
     title: "Dialog",
-    href: "#group-dialog",
+    href: "/components/dialog",
     description: "A window over the page.",
   },
   {
     title: "Tabs",
-    href: "#group-tabs",
+    href: "/components/tabs",
     description: "Panels you switch between.",
   },
   {
     title: "Table",
-    href: "#group-table",
+    href: "/components/table",
     description: "Rows and columns of data.",
   },
 ]
@@ -232,7 +234,7 @@ function SampleNavigationMenu({
                 </NavigationMenuLink>
               </li>
               <li>
-                <NavigationMenuLink href="#group-code-block">
+                <NavigationMenuLink href="/components/code-block">
                   Code Block
                 </NavigationMenuLink>
               </li>
@@ -241,7 +243,7 @@ function SampleNavigationMenu({
         </NavigationMenuItem>
         <NavigationMenuItem value="sidebar">
           <NavigationMenuLink
-            href="#group-sidebar"
+            href="/components/sidebar"
             className={navigationMenuTriggerStyle()}
           >
             Sidebar
@@ -458,12 +460,15 @@ export function SidebarExamples() {
                     </SidebarMenuAction>
                     <SidebarMenuSub>
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton href="#group-button" isActive>
+                        <SidebarMenuSubButton
+                          href="/components/button"
+                          isActive
+                        >
                           <span>Button</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton href="#group-card">
+                        <SidebarMenuSubButton href="/components/card">
                           <span>Card</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>

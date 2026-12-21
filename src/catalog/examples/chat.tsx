@@ -75,12 +75,9 @@ import {
   TraceLine,
   TraceTitle,
 } from "@/components/ui/trace"
-import { Comparison, Slot } from "@/components/canvas/group"
-import { variants } from "@/components/canvas/variants"
-import {
-  AVATAR_IMAGE,
-  LANDSCAPE_IMAGE,
-} from "@/components/canvas/examples/fixtures"
+import { Comparison, Slot } from "@/catalog/frame"
+import { variants } from "@/catalog/variants"
+import { AVATAR_IMAGE, LANDSCAPE_IMAGE } from "@/catalog/examples/fixtures"
 
 const QUESTION = "Can you check the build logs?"
 const ANSWER =
@@ -484,7 +481,7 @@ const questionnaireItems = [
   },
 ] as const
 
-function SampleQuestionnaire({
+export function SampleQuestionnaire({
   shortcuts,
 }: {
   shortcuts: "letters" | "numbers"

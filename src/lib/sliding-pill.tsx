@@ -10,7 +10,8 @@ type Rect = { x: number; y: number; width: number; height: number }
 
 // Measures the selected item inside a list, in layout pixels (offsetLeft,
 // offsetWidth). These ignore CSS transforms on ancestors, so the pill lands
-// correctly inside the zoomed canvas, where screen measurements would not.
+// correctly inside a scaled ancestor (like a catalog thumbnail), where screen
+// measurements would not.
 // It measures again when the selection attribute or any size changes.
 function useSelectionRect(
   listRef: React.RefObject<HTMLElement | null>,

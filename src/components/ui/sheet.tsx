@@ -112,7 +112,7 @@ function SheetTitle({
   return (
     <SheetPrimitive.DialogTitle
       className={cn(
-        "font-heading text-base leading-6 font-medium text-foreground",
+        "font-heading text-base leading-6 font-medium text-balance text-foreground",
         className
       )}
       {...props}

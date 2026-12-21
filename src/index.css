@@ -3,7 +3,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
+/* Inter with its optical-size axis: display cuts at large sizes, text cuts at small. */
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/paper-mono";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -26,9 +28,35 @@
  * dark ground: #080808 (one stop below dark ink-1)
  */
 
+/*
+ * Until Inter loads, a local Arial scaled to Inter's metrics stands in, so
+ * lines keep their length and the page does not shift when Inter arrives.
+ * Calibrated against Liberation Sans, which has Arial's metrics: the size
+ * makes the catalog's own text (13px, weight 500) run the same width in both
+ * faces; ascent and descent are Inter's hhea values (1984 and 494 of 2048)
+ * divided by that size.
+ */
+@font-face {
+    font-family: 'Inter Fallback';
+    src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+    size-adjust: 107.7%;
+    ascent-override: 89.95%;
+    descent-override: 22.4%;
+    line-gap-override: 0%;
+}
+
+/*
+ * Mono: Paper Mono (paper.design/mono, OFL 1.1). In a plain @theme block so
+ * --font-mono is also a CSS variable, which the affectUI override below reads.
+ */
+@theme {
+    --font-mono: 'Paper Mono Variable', ui-monospace, SFMono-Regular, Menlo,
+        Consolas, monospace;
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Inter Variable', sans-serif;
+    --font-sans: 'Inter Variable', 'Inter Fallback', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -70,11 +98,16 @@
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
 
-    /* Type: body and controls are 13/20. One weight (Inter Medium). */
+    /*
+     * Type: body and controls 13/20, captions 11/16 with a little tracking,
+     * so the two steps tell apart at a squint. One weight, Inter Medium
+     * (font-medium); the weight names keep their real values.
+     */
+    --text-xs: 0.6875rem;
+    --text-xs--line-height: 1rem;
+    --text-xs--letter-spacing: 0.02em;
     --text-sm: 0.8125rem;
     --text-sm--line-height: 1.25rem;
-    --font-weight-normal: 500;
-    --font-weight-semibold: 500;
 
     /* Motion: the strong ease-out for anything the user causes. */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -191,6 +224,90 @@
 .dark .ui-otpc {
     --ui-otpc-accent: var(--ring);
     --ui-otpc-halo: color-mix(in oklab, var(--ring) 35%, transparent);
+}
+/*
+ * affectUI type that falls off the scale: OTP digits are the system's one
+ * weight; tag chips match the field text; date-picker weekdays are 11px
+ * small caps like every other caption.
+ */
+:root .ui-otpc,
+.dark .ui-otpc {
+    font-weight: 500;
+}
+:root .ui-tagc__chip {
+    font-size: 13px;
+}
+/*
+ * TextField prefix: affectUI sets the prefix text right-to-left so a long
+ * prefix truncates from its start, with a left-to-right mark after it. A
+ * prefix of only punctuation ("./") has no letters to set its direction and
+ * renders reversed ("/."). A second mark before it fixes that, and long
+ * prefixes still truncate from the start.
+ */
+:root .ui-tfc__affix[data-side="start"]:dir(ltr) .ui-tfc__affix-text::before {
+    content: "\200E";
+}
+
+/*
+ * Colour Picker: the hex value in the trigger and in the panel's field is
+ * field text (13px; 16px on touch so iOS does not zoom); the alpha
+ * percentage beside its slider is a caption.
+ */
+:root .ui-clpc__value,
+:root .ui-clpc__hash,
+:root .ui-clpc__input {
+    font-size: 13px;
+}
+:root .ui-clpc__pct {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+}
+/*
+ * Touch screens: tappable text takes the 16px step. These come after the
+ * desktop overrides above, which would otherwise outrank affectUI's own
+ * touch sizes.
+ */
+@media (pointer: coarse) {
+    :root .ui-tagc__chip,
+    :root .ui-tpkc__option,
+    :root .ui-clpc__input {
+        font-size: 16px;
+    }
+}
+:root .ui-dpkc__weekday,
+.dark .ui-dpkc__weekday {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+}
+/*
+ * Field captions (hint or error, "Optional", character count) follow the
+ * 11px caption step, like FieldDescription and FieldError.
+ */
+:root .ui-tfc__optional,
+:root .ui-tfc__message,
+:root .ui-tfc__count,
+:root .ui-tac__optional,
+:root .ui-tac__message,
+:root .ui-tac__count,
+:root .ui-nmic__optional,
+:root .ui-nmic__message,
+:root .ui-tagc__optional,
+:root .ui-tagc__message,
+:root .ui-tagc__count,
+:root .ui-dpkc__optional,
+:root .ui-dpkc__message,
+:root .ui-tpkc__optional,
+:root .ui-tpkc__message,
+:root .ui-otpc__msg-text,
+:root .ui-otpc__resend {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+}
+
+/* The Color Picker's hex value has its own mono stack: point it at the system's. */
+:root .ui-clpc,
+.dark .ui-clpc {
+    --ui-clpc-mono: var(--font-mono);
 }
 :root .ui-tagc,
 .dark .ui-tagc {
@@ -402,6 +519,25 @@
 }
 
 /*
+ * Links in text: a 1.5px line set clear of the baseline, in a quiet tint of
+ * the text colour that firms up on hover. Used everywhere a link sits in copy.
+ */
+@utility link-underline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+    text-decoration-skip-ink: auto;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+    transition-property: color, text-decoration-color;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out);
+
+    &:hover {
+        text-decoration-color: currentColor;
+    }
+}
+
+/*
  * Touch: a small control keeps its look but gets an invisible 44×44 hit
  * area on a coarse pointer. The element must be positioned (relative).
  */
@@ -437,10 +573,18 @@
         @apply border-border outline-ring;
     }
     body {
-        @apply bg-background font-normal text-foreground antialiased;
+        @apply bg-background font-medium text-foreground antialiased;
     }
     html {
         @apply font-sans;
+        /* Only upright Inter is loaded: never fake an italic or a bold. */
+        font-synthesis: none;
+    }
+    /* Inline code sits in a sentence: Paper Mono a touch smaller than the
+       text around it, so the two x-heights line up. */
+    code:not([data-slot]) {
+        font-family: var(--font-mono);
+        font-size: 0.95em;
     }
 
     /*

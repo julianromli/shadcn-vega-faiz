@@ -1,4 +1,4 @@
-// Local sample data for the canvas. Nothing here comes from the network.
+// Local sample data for the catalog examples. Nothing here comes from the network.
 
 function svgDataUri(svg: string) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`

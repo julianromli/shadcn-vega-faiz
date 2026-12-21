@@ -11,13 +11,6 @@ export const pillSpring: Transition = {
   duration: 0.4,
 }
 
-// A camera pan: no bounce on a camera.
-export const cameraSpring = {
-  type: "spring",
-  bounce: 0,
-  duration: 0.5,
-} as const
-
 // A switch knob.
 export const knobSpring: Transition = {
   type: "spring",
