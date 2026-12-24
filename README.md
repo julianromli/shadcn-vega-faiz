@@ -38,8 +38,7 @@ Code). Use it when you add or restyle a component.
   is 0.95em of the text around it. `font-synthesis: none` stops fake
   italics, and an `Inter Fallback` face matched to Inter's metrics keeps
   lines in place while the font loads. Links in text use the
-  `link-underline` utility. The before/after for each of these is on
-  `/review/typography`.
+  `link-underline` utility.
 - **Shadows:** seven utilities, each with its own dark value: `shadow-button`,
   `shadow-primary`, `shadow-badge`, `shadow-card`, `shadow-table`,
   `shadow-menu` and `shadow-modal`. In dark mode, every edge is one solid
@@ -129,7 +128,6 @@ Then open http://localhost:5173.
 | `/foundations/shape`       | Radii, a field and button nested in a card, and the seven shadows on their surfaces.                     |
 | `/foundations/motion`      | One tile per duration and easing, plus the springs. Tiles play only when pressed.                        |
 | `/foundations/example-screen` | A project settings screen built only from the system's components.                                  |
-| `/review/typography`       | The typography review, all applied: each finding before (the old system, reproduced) and after.      |
 
 - `<name>` is the file name in `src/components/ui`, for example
   `/components/button-group`. Any other name shows the 404 page.
@@ -164,7 +162,7 @@ src/
 │   ├── measure.ts             Reads colours, contrast and sizes from the page
 │   ├── variants.ts            The variant list
 │   ├── examples/              Example code and local sample data
-│   └── pages/                 Overview, component page, foundation pages, reviews, 404
+│   └── pages/                 Overview, component page, foundation pages, 404
 ├── components/
 │   ├── theme-provider.tsx
 │   └── ui/                    The shadcn/ui components

@@ -2,7 +2,6 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
-  lazyRouteComponent,
   notFound,
 } from "@tanstack/react-router"
 
@@ -43,20 +42,8 @@ export const componentRoute = createRoute({
   component: ComponentPage,
 })
 
-// A review page: before/after comparisons for proposed system changes. It
-// loads its own preview fonts, so it is split out of the main bundle.
-const typographyReviewRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/review/typography",
-  component: lazyRouteComponent(
-    () => import("@/catalog/pages/review/typography-review"),
-    "TypographyReviewPage"
-  ),
-})
-
 const routeTree = rootRoute.addChildren([
   overviewRoute,
-  typographyReviewRoute,
   foundationRoute,
   componentRoute,
 ])

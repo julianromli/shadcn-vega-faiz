@@ -60,16 +60,6 @@ const navGroups: NavGroup[] = [
       link: <Link to="/foundations/$slug" params={{ slug: page.slug }} />,
     })),
   },
-  {
-    label: "Review",
-    items: [
-      {
-        title: "Typography review",
-        path: "/review/typography",
-        link: <Link to="/review/typography" />,
-      },
-    ],
-  },
   ...categories.map((category) => ({
     label: category,
     items: components

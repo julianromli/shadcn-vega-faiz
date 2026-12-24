@@ -481,7 +481,7 @@ const questionnaireItems = [
   },
 ] as const
 
-export function SampleQuestionnaire({
+function SampleQuestionnaire({
   shortcuts,
 }: {
   shortcuts: "letters" | "numbers"

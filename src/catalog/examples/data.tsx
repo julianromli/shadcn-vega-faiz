@@ -162,7 +162,7 @@ const SAMPLE_ERROR = `TypeError: Cannot read properties of undefined (reading 'n
     at main (index.ts:5:3)
 `
 
-export function SampleCodeBlock({
+function SampleCodeBlock({
   variant,
   size,
   code = SAMPLE_CODE,
