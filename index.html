@@ -16,6 +16,10 @@
 
     <link rel="canonical" href="https://shadcn.faizintifada.com/" />
 
+    <!-- For AI agents: this page is client-rendered, these files are not. -->
+    <link rel="alternate" type="text/markdown" href="/DESIGN.md" title="Design system" />
+    <link rel="describedby" type="text/plain" href="/llms.txt" />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Shadcn Vega Design System" />
     <meta property="og:url" content="https://shadcn.faizintifada.com/" />
@@ -42,6 +46,27 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Vega Design System</h1>
+      <p>
+        This catalog needs JavaScript. The same design system as plain text:
+      </p>
+      <ul>
+        <li>
+          <a href="https://shadcn.faizintifada.com/DESIGN.md">DESIGN.md</a>:
+          every token, rule and recipe in one file. AI agents should read this
+          first.
+        </li>
+        <li>
+          <a href="https://shadcn.faizintifada.com/llms.txt">llms.txt</a>: an
+          index of the source of every component.
+        </li>
+        <li>
+          <a href="https://github.com/julianromli/shadcn-vega-faiz">GitHub</a>:
+          the source code.
+        </li>
+      </ul>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

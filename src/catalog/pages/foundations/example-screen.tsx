@@ -23,6 +23,7 @@ import {
 import { Button } from "@/components/ui/button"
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -248,6 +249,9 @@ function DomainSettings() {
         <CardDescription>
           Each domain points at the latest deployment of its branch.
         </CardDescription>
+        <CardAction>
+          <Button>Add domain</Button>
+        </CardAction>
       </CardHeader>
       <CardContent>
         <Table>
@@ -277,9 +281,6 @@ function DomainSettings() {
           </TableBody>
         </Table>
       </CardContent>
-      <CardFooter className="justify-end">
-        <Button>Add domain</Button>
-      </CardFooter>
     </Card>
   )
 }

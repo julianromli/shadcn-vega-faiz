@@ -1,0 +1,111 @@
+# Vega Design System
+
+> A tactile, quiet restyle of shadcn/ui: 68 React components on a soft grey ground, with white raised surfaces, one black primary action and one type weight. React 19, TypeScript, Tailwind CSS 4, UI SDK.
+
+Base URL: https://shadcn.faizintifada.com/
+
+To build UI in this system, read DESIGN.md first. It holds every token, rule and recipe in one file, plus how to copy the components into a project. Then open the source of each component you use, from the lists below.
+
+- The website is a client-rendered app, so fetching its HTML pages returns no content. Use the files linked here.
+- Components are copied, not installed from npm. `npx shadcn add` gives the stock look, not this one.
+- Parts and props can differ from stock shadcn/ui. For example, there is no Input: use TextField.
+
+## Start here
+
+- [DESIGN.md](DESIGN.md): Tokens for light and dark, type, layout, shadows, motion, copy, component rules and don'ts
+- [index.css](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/index.css): The theme: CSS variables, and the shadow, field, link and touch utilities
+- [Example screen](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/catalog/pages/foundations/example-screen.tsx): A project settings screen built only from these components
+- [package.json](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/package.json): The packages the components need
+
+## Actions
+
+- [Button](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/button.tsx): Starts an action, like saving a form or opening a dialog.
+- [Button Group](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/button-group.tsx): Joins related buttons and fields into one control.
+- [Toggle](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/toggle.tsx): A button that stays on or off, like bold in a text editor.
+- [Toggle Group](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/toggle-group.tsx): A set of toggles where one or several can be on.
+- [Badge](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/badge.tsx): A short label for a status, a count or a category.
+- [Kbd](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/kbd.tsx): Shows a key or a keyboard shortcut.
+- [Spinner](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/spinner.tsx): Shows that something is loading when progress is unknown.
+
+## Forms
+
+- [Text Field](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/text-field.tsx): Takes one line of text, like a name or a domain.
+- [Text Area](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/text-area.tsx): Takes text that can run over several lines.
+- [Number Input](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/number-input.tsx): Takes a number, with steppers and limits.
+- [Tag Input](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/tag-input.tsx): Collects a list of short values as removable tags.
+- [Label](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/label.tsx): Names a control and focuses it when clicked.
+- [Checkbox](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/checkbox.tsx): Turns one option on or off, or picks several from a list.
+- [Radio Group](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/radio-group.tsx): Picks exactly one option from a short, visible list.
+- [Switch](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/switch.tsx): Turns a setting on or off, and the change applies at once.
+- [Slider](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/slider.tsx): Picks a value or a range by dragging along a track.
+- [Select](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/select.tsx): Picks one option from a list in a popup.
+- [Native Select](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/native-select.tsx): The browser's own select, styled like the other fields.
+- [Combobox](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/combobox.tsx): Picks from a long list by typing to filter it.
+- [OTP Input](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/otp-input.tsx): Takes a one-time code, one character per cell.
+- [Input Group](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/input-group.tsx): A field with text, icons or buttons attached to its edges.
+- [Field](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/field.tsx): Lays out a control with its label, help text and error.
+- [Calendar](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/calendar.tsx): A month grid for picking a date or a range of dates.
+- [Date Picker](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/date-picker.tsx): A date field with a calendar in a popup.
+- [Time Picker](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/time-picker.tsx): A field for a time of day.
+- [Color Picker](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/color-picker.tsx): Picks a colour from swatches, a canvas or a hex value.
+- [Rating](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/rating.tsx): Gives a score out of five stars.
+
+## Display
+
+- [Alert](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/alert.tsx): A message in the page that needs the reader's attention.
+- [Card](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/card.tsx): A raised surface that groups content about one subject.
+- [Avatar](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/avatar.tsx): A person's picture, or their initials when there is none.
+- [Item](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/item.tsx): A row with media, a title, a description and actions.
+- [Empty](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/empty.tsx): Explains why a view has nothing in it and what to do next.
+- [Skeleton](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/skeleton.tsx): Holds the shape of content while it loads.
+- [Separator](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/separator.tsx): A hairline between groups of content.
+- [Aspect Ratio](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/aspect-ratio.tsx): Keeps media at a fixed shape at any width.
+- [Table](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/table.tsx): Rows and columns of data to compare.
+- [Progress](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/progress.tsx): Shows how much of a task is done.
+- [Marker](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/marker.tsx): A small label with an icon that marks a point in a list.
+- [Scroll Area](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/scroll-area.tsx): A scrolling region with a thin, styled scrollbar.
+- [Resizable](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/resizable.tsx): Panels that the reader resizes by dragging a handle.
+- [Carousel](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/carousel.tsx): Shows a row of slides one at a time.
+- [Chart](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/chart.tsx): Recharts charts that take their colours from the theme.
+- [Code Block](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/code-block.tsx): Highlighted code with line numbers and a copy button.
+- [Accordion](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/accordion.tsx): Stacked sections that open one at a time.
+- [Collapsible](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/collapsible.tsx): Shows and hides one section of content.
+- [Tabs](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/tabs.tsx): Switches between views that share one place on the page.
+
+## Overlays
+
+- [Dialog](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/dialog.tsx): A window over the page for a short, focused task.
+- [Alert Dialog](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/alert-dialog.tsx): Asks the reader to confirm an action before it happens.
+- [Sheet](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/sheet.tsx): A panel that slides in from an edge of the screen.
+- [Drawer](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/drawer.tsx): A panel that rises from the bottom and drags closed.
+- [Popover](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/popover.tsx): Rich content in a popup next to its trigger.
+- [Hover Card](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/hover-card.tsx): A preview of a link's target, shown on hover.
+- [Tooltip](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/tooltip.tsx): A short label for a control, shown on hover or focus.
+- [Dropdown Menu](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/dropdown-menu.tsx): A list of actions that opens from a button.
+- [Context Menu](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/context-menu.tsx): A list of actions that opens on right-click.
+- [Menubar](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/menubar.tsx): A row of menus, like the one at the top of a desktop app.
+- [Command](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/command.tsx): A searchable list of commands, on its own or in a dialog.
+- [Sonner](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/sonner.tsx): Toasts: short messages that confirm what just happened.
+
+## Navigation
+
+- [Breadcrumb](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/breadcrumb.tsx): Shows where the page sits and links back up the path.
+- [Pagination](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/pagination.tsx): Moves between pages of a long list.
+- [Navigation Menu](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/navigation-menu.tsx): Top-level site links with panels that open on hover.
+- [Sidebar](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/sidebar.tsx): The app's main navigation, in a column at the side.
+
+## Chat
+
+- [Message](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/message.tsx): One turn in a conversation, with its author and actions.
+- [Bubble](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/bubble.tsx): The body of a chat message, with optional reactions.
+- [Message Scroller](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/message-scroller.tsx): Scrolls a conversation and keeps the newest message in view.
+- [Attachment](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/attachment.tsx): A file or image attached to a message, with its upload state.
+- [Trace](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/trace.tsx): The steps an assistant took, each with its status.
+- [Questionnaire](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/ui/questionnaire.tsx): Asks the reader a question with options to pick from.
+
+## Optional
+
+- [README](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/README.md): How the catalog site works, and known limits of some components
+- [Theme provider](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/components/theme-provider.tsx): Light, dark and system theme
+- [Motion values](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/src/lib/motion.ts): The springs for tabs, toggle groups and switches
+- [Tactile design rules](https://raw.githubusercontent.com/julianromli/shadcn-vega-faiz/main/.agents/skills/tactile-design/SKILL.md): The longer rules behind the system. Where a number differs, DESIGN.md is right

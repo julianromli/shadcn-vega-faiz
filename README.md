@@ -10,6 +10,11 @@ popups.
 
 ![The Text Field page: one section per prop, each example labelled with its prop value](docs/catalog-component.png)
 
+**Building with an AI agent?** Give it this repository or
+https://shadcn.faizintifada.com. [`DESIGN.md`](DESIGN.md) holds every token
+and rule in one file, and [`llms.txt`](llms.txt) links to the source of each
+component.
+
 Built with React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui,
 [UI SDK](https://ui-sdk.dev), [Motion](https://motion.dev),
 [Sonner](https://sonner.emilkowal.ski), and
@@ -148,9 +153,18 @@ The catalog is a single-page app with real URLs, so the host must serve
 `index.html` for every path (an SPA fallback). Without it, opening
 `/components/button` directly returns a 404 from the host.
 
+### Files for AI agents
+
+`DESIGN.md` and `llms.txt` live in the root. `public/` links to them, so the
+site serves the same files at `/DESIGN.md` and `/llms.txt`. Both are written
+by hand from `src/index.css` and `src/catalog/registry.ts`: update them when
+a token changes or a component is added.
+
 ## Project structure
 
 ```text
+DESIGN.md                      The design system in one file, for AI agents
+llms.txt                       Index of every component's source, for AI agents
 src/
 ├── App.tsx                    Mounts the router
 ├── catalog/
@@ -197,6 +211,7 @@ code, and the catalog does not change them.
    fails until you do.
 6. If the component has variants, add them to `src/catalog/variants.ts`
    with `every<...>()`.
+7. Add it to `DESIGN.md` (the list under Components) and `llms.txt`.
 
 ### Coverage checks
 
