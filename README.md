@@ -149,9 +149,11 @@ Then open http://localhost:5173.
 
 ### Deploying
 
-The catalog is a single-page app with real URLs, so the host must serve
-`index.html` for every path (an SPA fallback). Without it, opening
-`/components/button` directly returns a 404 from the host.
+A push to `main` builds and deploys the site to Cloudflare Workers, with the
+settings in `wrangler.jsonc`. The catalog is a single-page app with real
+URLs, so the host must serve `index.html` for every path;
+`not_found_handling` does that. Another host needs its own SPA fallback, or
+opening `/components/button` directly returns a 404.
 
 ### Files for AI agents
 

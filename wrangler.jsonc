@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers, static files only. A push to main builds and deploys.
+  "name": "shadcn-vega-faiz",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "dist",
+    // The catalog routes in the browser: serve index.html for every page URL.
+    "not_found_handling": "single-page-application"
+  }
+}
