@@ -3,13 +3,14 @@ import { Link, Outlet, useRouter, useRouterState } from "@tanstack/react-router"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   ComputerIcon,
+  GithubIcon,
   Moon02Icon,
   SearchIcon,
   Sun03Icon,
 } from "@hugeicons/core-free-icons"
 
 import { useTheme } from "@/components/theme-provider"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Command,
   CommandDialog,
@@ -40,9 +41,10 @@ import { categories, components } from "@/catalog/registry"
 
 // The catalog's frame, after Geist: one centred column with hairline edges.
 // A header band on top (the name in a cell as wide as the sidebar, search,
-// theme), then the sidebar and the page side by side.
+// source, theme), then the sidebar and the page side by side.
 
 const SITE_NAME = "Vega Design System"
+const REPO_URL = "https://github.com/julianromli/shadcn-vega-faiz"
 
 type NavItem = {
   title: string
@@ -123,7 +125,8 @@ function CatalogHeader({ onSearch }: { onSearch: () => void }) {
           <SiteName />
         </div>
         <SearchTrigger onSearch={onSearch} />
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
+          <SourceLink />
           <ThemeSwitch />
         </div>
       </div>
@@ -239,6 +242,22 @@ function SearchDialog({
         </CommandList>
       </Command>
     </CommandDialog>
+  )
+}
+
+// A link styled as a button, since it goes to another site.
+function SourceLink() {
+  return (
+    <a
+      href={REPO_URL}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Source on GitHub (opens in a new tab)"
+      title="Source on GitHub"
+      className={buttonVariants({ variant: "ghost", size: "icon-sm" })}
+    >
+      <HugeiconsIcon icon={GithubIcon} strokeWidth={2} />
+    </a>
   )
 }
 

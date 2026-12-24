@@ -132,11 +132,12 @@ Then open http://localhost:5173.
 - `<name>` is the file name in `src/components/ui`, for example
   `/components/button-group`. Any other name shows the 404 page.
 - The layout follows Geist's docs: one centred column with hairline edges,
-  a header band (name, search, theme), the sidebar beside the page, and
+  a header band (name, search, source, theme), the sidebar beside the page, and
   every page section in its own band.
 - Press ⌘K (Ctrl+K) or the search field in the header to jump to any page.
   Below 768px the sidebar opens as a sheet from the button at the top left.
-- The switch at the top right picks the system, light or dark theme.
+- The GitHub button at the top right opens this repository.
+- The switch beside it picks the system, light or dark theme.
 - Every number on a foundation page (a hex value, a contrast ratio, a size,
   a duration) is measured from a rendered element, so the pages follow the
   tokens when they change.
